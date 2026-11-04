@@ -8,14 +8,33 @@ show_phone: false                                   # set to true to show your p
 phone: "+98 939 384 6626"
 
 summary: >-
-  Machine learning engineer working across large language models, agentic systems,
-  production speech AI (ASR, TTS, wake word) and MLOps. I've trained models on 80,000+ hours of audio, deployed multi-GPU
-  inference on H100s and cut system latency by 40% with TensorRT. I work end to end:
-  data engineering, training, real-time streaming APIs, multi-agent LLM systems, and the
-  Linux, Docker, KVM and observability stack underneath.
+  Speech AI engineer specialising in Persian ASR, bilingual TTS, wake-word detection and
+  production inference systems. I've trained speech models on 80,000+ hours of audio,
+  built low-latency streaming pipelines, deployed multi-GPU inference on NVIDIA H100s and
+  cut system latency by 40% with TensorRT. I work across the whole lifecycle: data
+  preparation, fine-tuning, inference optimisation, service deployment and monitoring,
+  and more recently LLM fine-tuning, evaluation and MLOps.
 
 experience:
-  - role: AI Engineer
+  - role: AI / MLOps Engineer
+    company: Mayak Team
+    location: Tehran, Iran
+    start: Jul 2026
+    end: Present
+    groups:
+      - title: LLM fine-tuning pipeline
+        items:
+          - Designed a human-in-the-loop LLM fine-tuning pipeline covering expert annotation, dataset versioning, parameter-efficient fine-tuning, automated evaluation and retraining workflows.
+      - title: Evaluation gate
+        items:
+          - Implemented an evaluation gate that combines LLM-as-a-Judge with deterministic NLP metrics to support model promotion decisions.
+      - title: Enterprise LLM platform
+        items:
+          - Built a self-hosted enterprise LLM platform with Open WebUI and LiteLLM, including centralised model routing, API-key management, rate limiting, cost tracking and observability.
+      - title: MLOps architecture
+        items:
+          - Evaluated MLOps and LLMOps tools and designed a reference architecture spanning model serving, tracing, expert review, data versioning, training, evaluation and controlled release.
+  - role: AI Engineer, Speech AI
     company: Smilinno
     location: Tehran, Iran
     start: Jun 2024
@@ -64,18 +83,18 @@ projects:
 skills:
   - group: LLMs & Agents
     area: llm-agents
-    items: [LoRA / QLoRA, RAG, Vector DBs, Chroma, LLaMA family, Multi-agent systems, NLP]
+    items: [LoRA / QLoRA, PEFT, Axolotl, Unsloth, RAG, Vector DBs, Chroma, LLaMA family, Multi-agent systems, LiteLLM, Open WebUI, Langfuse, Opik, NLP]
   - group: LLMOps & MLOps
     area: ops
-    items: [NVIDIA Triton, TensorRT, vLLM, CUDA, Multi-GPU (H100), Docker, KVM, Nginx, MLflow, Grafana, Kibana, CI/CD]
+    items: [NVIDIA Triton, TensorRT, vLLM, CUDA, Multi-GPU (H100), Docker, KVM, GPU passthrough, Nginx, MLflow, ClearML, Grafana, Kibana, CI/CD]
   - group: Speech & Audio
     area: speech-audio
-    items: [ASR, TTS, Wake word, Text normalisation, TFLite, ONNX, Edge AI]
+    items: [ASR, TTS, Wake word, Noise-robust ASR, Telephony audio, Text normalisation, TFLite, ONNX, Edge AI]
   - group: Serving & data
     area: ops
     items: [FastAPI, WebSockets, Redis, RabbitMQ, Celery]
   - group: Foundations
-    items: [PyTorch, TensorFlow, Hugging Face, Python, C++, Bash, Linux]
+    items: [PyTorch, TensorFlow, Hugging Face, Fine-tuning, Dataset preparation, Neural network optimisation, Python, C++, Bash, Linux]
 
 education:
   - degree: M.Sc. Medical Information Technology Engineering
@@ -90,6 +109,8 @@ education:
 certifications:
   - name: Machine Learning Specialization
     issuer: Andrew Ng, Coursera (3 courses)
+  - name: Harness Engineering
+    issuer: Course, 2026
 
 languages:
   - name: Persian

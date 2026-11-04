@@ -73,6 +73,13 @@ areas:
       medical imaging.
     visual: patches
     color: { dark: "#6FB9FF", light: "#1F62C7" }
+  - id: apps
+    name: Apps & Games
+    short: Android apps and web games
+    intro: >-
+      Things I build end to end for people to use: an Android video player for language
+      learning and a real-time multiplayer typing game.
+    color: { dark: "#F2C14E", light: "#8A5A00" }
 
 # Top menu. Add, remove or reorder freely.
 # Any page you put in content/pages/ can be linked here, e.g. /about
@@ -83,6 +90,8 @@ nav:
     href: /writing
   - label: Areas
     href: /areas
+  - label: Apps
+    href: /projects?area=apps
   - label: CV
     href: /cv
 
