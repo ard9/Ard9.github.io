@@ -27,6 +27,9 @@ socials:
   - label: LinkedIn
     url: https://www.linkedin.com/in/armin-rahimi-darehbagh
     icon: linkedin
+  - label: Hugging Face
+    url: https://huggingface.co/ArminRahimi
+    icon: huggingface
   - label: Email
     url: mailto:rahimi.ai@ut.ac.ir
     icon: email
