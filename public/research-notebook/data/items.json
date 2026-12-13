@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-13T11:11:30+00:00",
+ "updatedAt": "2026-12-13T11:26:06.324Z",
  "items": [
   {
    "id": "paper-multisite-ppg-2026",
@@ -2105,7 +2105,7 @@
    "type": "method",
    "title": "ProPETL",
    "summary": "Shares one prototype PEFT network (adapter, prefix or LoRA) across all layers and tasks, and learns a binary mask per layer and task that selects a sub-network from it.",
-   "status": "queued",
+   "status": "done",
    "family": "PEFT / Unified",
    "tags": [
     "peft",
@@ -2132,7 +2132,7 @@
     "whenToUse": "Minimal storage across many tasks."
    },
    "createdAt": 1792836760000,
-   "updatedAt": 1792836760000
+   "updatedAt": 1797161166324
   },
   {
    "id": "fa57y5oton7d8e0vu4bk",
