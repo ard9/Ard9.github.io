@@ -1,0 +1,2207 @@
+{
+ "version": 1,
+ "updatedAt": "2026-12-13T11:11:30+00:00",
+ "items": [
+  {
+   "id": "paper-multisite-ppg-2026",
+   "type": "paper",
+   "title": "Multi-site PPG: An In-the-Wild Physiological Dataset from Emerging Multi-site Wearables",
+   "summary": "An in-the-wild dataset recorded with four custom wearables (earring, ring, watch, necklace), each logging green and IR PPG, 3-axis acceleration and temperature, with a Polar H10 chest strap as the ECG reference. Benchmarks heuristic, supervised and self-supervised heart-rate estimation, plus multi-site and PPG–accelerometer fusion.",
+   "status": "queued",
+   "family": "",
+   "tags": [
+    "ppg",
+    "wearables",
+    "heart-rate",
+    "dataset",
+    "biosignals"
+   ],
+   "url": "https://arxiv.org/abs/2605.17859",
+   "notes": "",
+   "links": [
+    "dataset-multisite-ppg"
+   ],
+   "media": [],
+   "f": {
+    "approach": "- **Hardware:** four devices on one shared PCB (nRF52832 MCU, MAX30101 PPG, LIS2DW12 accelerometer, HDC2010 temperature sensor), silicone-covered, streaming to a phone app\n- **Protocol:** multi-day free-living daytime wear, 20 participants, self-reported activity logs\n- **Processing:** timestamp alignment to the phone clock; 8 s windows, 1 s stride; HR labels from ECG via Pan-Tompkins with quality filtering\n- **Benchmarks:** 6 heuristic methods; 1D ResNet, DCL, FCN, CNN-LSTM, Transformer (supervised); SimCLR, BYOL (self-supervised); leave-one-subject-out evaluation\n- **Extensions:** motion-power analysis, 2- and 4-device fusion, PPG–accelerometer fusion, green–IR fusion",
+    "arxiv": "2605.17859",
+    "authors": "Jiayi Shao, Jiaying Ye, Shengyao Liu, Zachary Englhardt, Girish Narayanswamy, Qiuyue (Shirley) Xue, Vikram Iyer",
+    "code": "https://github.com/jiayimaggieshao/wearable-ppg-dataset",
+    "limitations": "- 19 of 20 participants female (earring needs pierced earlobes)\n- Skin types I–V only, no type VI\n- Pan-Tompkins ECG labels may contain errors\n- Timestamp alignment is fine for 8 s HR windows, not for pulse-transit-time without calibration\n- Multi-site and multimodal experiments are initial demonstrations",
+    "problem": "Public in-the-wild PPG datasets are mostly wrist-based or come from short, controlled studies. That limits research on emerging form factors such as rings and earrings, and on comparing or fusing body sites.",
+    "results": "Best MAE per site:\n\n| Site | MAE (bpm) | Best method |\n|---|---|---|\n| Earring | 2.30 | NeuroKit (heuristic) |\n| Ring | 5.13 | DCL |\n| Watch | 8.37 | CNN-LSTM |\n| Necklace | 8.68 | DCL |\n\n- Earring + ring fusion: **1.82 bpm** (1D ResNet)\n- Four-device fusion: no clear gain\n- Accelerometer z-axis helps watch (~0.3 bpm) and ring (~0.1 bpm)\n- Error rises with motion at every site",
+    "year": 2026
+   },
+   "createdAt": 1761297480000,
+   "updatedAt": 1761297480000
+  },
+  {
+   "id": "dataset-multisite-ppg",
+   "type": "dataset",
+   "title": "Multi-site PPG",
+   "summary": "Free-living physiological recordings from four wearable sites (earring, ring, watch, necklace) with synchronized chest-strap ECG, for heart-rate estimation and multi-site sensor fusion research.",
+   "status": "queued",
+   "family": "",
+   "tags": [
+    "ppg",
+    "wearables",
+    "heart-rate",
+    "dataset",
+    "biosignals"
+   ],
+   "url": "https://huggingface.co/datasets/snowballlab/Multisite-PPG",
+   "notes": "",
+   "links": [
+    "paper-multisite-ppg-2026"
+   ],
+   "media": [],
+   "f": {
+    "baselines": "Leave-one-subject-out MAE: earring 2.30, ring 5.13, watch 8.37, necklace 8.68 bpm; earring + ring fusion 1.82 bpm.",
+    "collection": "20 participants wore all four devices during multi-day daytime free living. Devices stream to a smartphone; data is aligned on phone timestamps.",
+    "features": [
+     {
+      "desc": "Reflective PPG, green LED",
+      "dtype": "float",
+      "name": "ppg_green"
+     },
+     {
+      "desc": "Reflective PPG, infrared LED",
+      "dtype": "float",
+      "name": "ppg_ir"
+     },
+     {
+      "desc": "3-axis accelerometer",
+      "dtype": "float",
+      "name": "acc_x / acc_y / acc_z"
+     },
+     {
+      "desc": "Skin temperature",
+      "dtype": "float",
+      "name": "temperature"
+     },
+     {
+      "desc": "Reference ECG from Polar H10 chest strap",
+      "dtype": "float",
+      "name": "ecg"
+     },
+     {
+      "desc": "Heart rate derived from ECG via Pan-Tompkins",
+      "dtype": "float (bpm)",
+      "name": "hr_label"
+     },
+     {
+      "desc": "earring, ring, watch or necklace",
+      "dtype": "category",
+      "name": "device"
+     }
+    ],
+    "issues": "- Mostly female participants (19/20)\n- No Fitzpatrick skin type VI\n- Possible label errors from Pan-Tompkins\n- Timestamp sync too coarse for pulse-transit-time\n- Feature names above follow the paper; check the files for exact column names",
+    "labels": "Continuous target: heart rate in bpm from ECG. Self-reported activity logs are also included.",
+    "modality": "Time series",
+    "preprocessing": "8 s windows with 1 s stride; ECG-derived HR labels filtered for quality. Windowed data: ~230–290 h per device.",
+    "samples": "~355–367 h raw per device; 191 h with all four devices at once",
+    "sizeOnDisk": "",
+    "source": "Snowball Lab, University of Washington (Hugging Face: snowballlab/Multisite-PPG)",
+    "splitTrain": "",
+    "task": "Heart-rate estimation from PPG; multi-site and multimodal sensor fusion"
+   },
+   "createdAt": 1761297540000,
+   "updatedAt": 1761297540000
+  },
+  {
+   "id": "mg0jpuf3murvbquccwjm",
+   "type": "paper",
+   "title": "Parameter-Efficient Fine-Tuning Methods for Pretrained Language Models: A Critical Review and Assessment",
+   "summary": "A survey and benchmark of parameter-efficient fine-tuning (PEFT) for pretrained language models. It sorts about 60 methods into five families (additive, partial, reparameterized, hybrid, unified), benchmarks eleven representative methods on GLUE, WMT16 En–Ro and MMLU, and measures their GPU memory use.",
+   "status": "inprogress",
+   "family": "PEFT",
+   "tags": [
+    "peft",
+    "survey",
+    "fine-tuning",
+    "llm",
+    "lora"
+   ],
+   "url": "https://arxiv.org/abs/2312.12148",
+   "notes": "",
+   "links": [
+    "dataset-glue",
+    "dataset-wmt16-en-ro",
+    "dataset-mmlu"
+   ],
+   "media": [],
+   "f": {
+    "approach": "**Taxonomy** (open the Tree view to browse every method):\n\n| Family | Idea | Examples |\n|---|---|---|\n| Additive | Add new trainable modules or vectors | Adapters, Prompt/Prefix-tuning, (IA)³ |\n| Partial | Update a subset of existing weights | BitFit, FISH Mask, Diff Pruning |\n| Reparameterized | Learn a low-rank form of the update | LoRA, AdaLoRA, QLoRA |\n| Hybrid | Combine several methods | MAM Adapter, UniPELT, AutoPEFT |\n| Unified | One framework covering several methods | AdaMix, SparseAdapter, ProPETL |\n\n**Experiments:** RoBERTa-base/large on GLUE; T5-base/large on WMT16 En–Ro; LLaMA-7B/13B (Alpaca) on MMLU 5-shot; peak GPU memory for each.",
+    "arxiv": "2312.12148",
+    "authors": "Lingling Xu, Haoran Xie, Si-Zhao Joe Qin, Xiaohui Tao, Fu Lee Wang",
+    "limitations": "- Benchmarks cover only eleven of the reviewed methods\n- Experiments limited to RoBERTa, T5 and LLaMA (up to 13B)\n- Many method descriptions are brief; details require the original papers",
+    "problem": "Fully fine-tuning large language models is very costly in memory, compute and storage. Many PEFT methods exist, but they are hard to compare and choose between.",
+    "results": "**Peak GPU memory reduction vs full fine-tuning (LLaMA):**\n\n| Method | LLaMA-7B | LLaMA-13B |\n|---|---|---|\n| (IA)³ | 24.08% | 33.55% |\n| LoRA | 26.30% | 39.46% |\n| QLoRA | 66.66% | 76.86% |\n\n- Full fine-tuning memory grows from 5.38 GB (RoBERTa-base) to about 288 GB (LLaMA-13B)\n- PEFT savings grow with model size\n- Sequential Adapter, MAM Adapter, Child-Tuning_D and ProPETL used **more** memory than full fine-tuning on RoBERTa\n- On GLUE many PEFT methods match or beat full fine-tuning; ProPETL with adapters had the best average\n- On MMLU full fine-tuning is best; LoRA/QLoRA are about 2 points lower, (IA)³ about 2–4 lower\n- Full fine-tuning of LLaMA-7B is very sensitive to the learning rate",
+    "year": 2023
+   },
+   "createdAt": 1792835643991,
+   "updatedAt": 1792836761000
+  },
+  {
+   "id": "dataset-glue",
+   "type": "dataset",
+   "title": "GLUE",
+   "summary": "General Language Understanding Evaluation: nine English sentence and sentence-pair tasks used as the standard NLU benchmark. The review uses it to compare PEFT methods on RoBERTa-base and RoBERTa-large.",
+   "status": "queued",
+   "family": "PEFT / Benchmarks",
+   "tags": [
+    "peft",
+    "benchmark",
+    "nlu",
+    "nlp"
+   ],
+   "url": "https://gluebenchmark.com/",
+   "notes": "",
+   "links": [
+    "mg0jpuf3murvbquccwjm"
+   ],
+   "media": [],
+   "f": {
+    "baselines": "In the review, many PEFT methods match or beat full fine-tuning; ProPETL with adapters had the best average.",
+    "collection": "Assembled from existing datasets: news, movie reviews, Quora, Wikipedia and others.",
+    "features": [
+     {
+      "desc": "Input text (first sentence for pair tasks)",
+      "dtype": "string",
+      "name": "sentence / sentence1"
+     },
+     {
+      "desc": "Second sentence for pair tasks",
+      "dtype": "string",
+      "name": "sentence2"
+     },
+     {
+      "desc": "Class label, or a 0–5 similarity score for STS-B",
+      "dtype": "int / float",
+      "name": "label"
+     },
+     {
+      "desc": "Example index",
+      "dtype": "int",
+      "name": "idx"
+     }
+    ],
+    "format": "TSV / Hugging Face datasets",
+    "issues": "- Saturated: strong models exceed human baselines\n- WNLI is adversarial and usually excluded",
+    "labels": "- **CoLA:** grammatical or not (Matthews correlation)\n- **SST-2:** sentiment (accuracy)\n- **MRPC, QQP:** paraphrase (accuracy / F1)\n- **STS-B:** similarity score (Pearson / Spearman)\n- **MNLI, QNLI, RTE, WNLI:** inference (accuracy)",
+    "license": "Varies by task; check each source corpus",
+    "modality": "Text",
+    "preprocessing": "Standard tokenization; test labels are hidden, so papers usually report on the dev set.",
+    "samples": "9 tasks; from ~600 (WNLI) to ~393k (MNLI) training examples",
+    "source": "NYU, University of Washington, DeepMind (gluebenchmark.com)",
+    "task": "Natural language understanding (classification, similarity, inference)"
+   },
+   "createdAt": 1792836701000,
+   "updatedAt": 1792836701000
+  },
+  {
+   "id": "dataset-wmt16-en-ro",
+   "type": "dataset",
+   "title": "WMT16 English–Romanian",
+   "summary": "The English–Romanian news translation task of WMT 2016. The review uses it to compare (IA)³ and LoRA on T5-base and T5-large.",
+   "status": "queued",
+   "family": "PEFT / Benchmarks",
+   "tags": [
+    "peft",
+    "benchmark",
+    "machine-translation",
+    "nlp"
+   ],
+   "url": "https://www.statmt.org/wmt16/translation-task.html",
+   "notes": "",
+   "links": [
+    "mg0jpuf3murvbquccwjm"
+   ],
+   "media": [],
+   "f": {
+    "baselines": "Used in the review for T5 with (IA)³ and LoRA, reported in BLEU.",
+    "collection": "Parallel corpora such as Europarl and SETimes, with news test sets.",
+    "features": [
+     {
+      "desc": "English sentence",
+      "dtype": "string",
+      "name": "translation.en"
+     },
+     {
+      "desc": "Romanian reference translation",
+      "dtype": "string",
+      "name": "translation.ro"
+     }
+    ],
+    "format": "Parallel text / Hugging Face (wmt16, ro-en)",
+    "issues": "Mostly parliament and news text; small test set.",
+    "labels": "No class labels; the target sentence is the reference. Metric: BLEU.",
+    "license": "Research use; check terms of each source corpus",
+    "modality": "Text",
+    "preprocessing": "Subword tokenization (T5 SentencePiece in the review).",
+    "samples": "~610k sentence pairs",
+    "source": "WMT / statmt.org",
+    "splitTest": "1999",
+    "splitTrain": "610320",
+    "splitVal": "1999",
+    "task": "Machine translation (English ↔ Romanian)"
+   },
+   "createdAt": 1792836702000,
+   "updatedAt": 1792836702000
+  },
+  {
+   "id": "dataset-mmlu",
+   "type": "dataset",
+   "title": "MMLU",
+   "summary": "Massive Multitask Language Understanding: four-choice questions across 57 subjects, from elementary maths to law and medicine. The review uses it (5-shot) to compare (IA)³, LoRA and QLoRA on LLaMA-7B and 13B.",
+   "status": "queued",
+   "family": "PEFT / Benchmarks",
+   "tags": [
+    "peft",
+    "benchmark",
+    "llm-evaluation",
+    "nlp"
+   ],
+   "url": "https://github.com/hendrycks/test",
+   "notes": "",
+   "links": [
+    "mg0jpuf3murvbquccwjm"
+   ],
+   "media": [],
+   "f": {
+    "baselines": "In the review, full fine-tuning scored highest; LoRA and QLoRA were about 2 points lower and (IA)³ about 2–4 points lower.",
+    "collection": "Questions gathered from exams, textbooks and online practice material.",
+    "features": [
+     {
+      "desc": "Question text",
+      "dtype": "string",
+      "name": "question"
+     },
+     {
+      "desc": "One of 57 subjects",
+      "dtype": "string",
+      "name": "subject"
+     },
+     {
+      "desc": "Four answer options",
+      "dtype": "list[string]",
+      "name": "choices"
+     },
+     {
+      "desc": "Index of the correct option",
+      "dtype": "int (0–3)",
+      "name": "answer"
+     }
+    ],
+    "format": "CSV / Hugging Face (cais/mmlu)",
+    "issues": "- Some labels are wrong or ambiguous\n- Contamination risk for models trained on web data",
+    "labels": "Four classes (A–D). Metric: accuracy, often 5-shot using the dev split (5 per subject) as examples.",
+    "license": "MIT",
+    "modality": "Text",
+    "preprocessing": "Format each question with few-shot examples from the dev split.",
+    "samples": "~15.9k questions across 57 subjects",
+    "source": "Hendrycks et al., UC Berkeley",
+    "splitTest": "14042",
+    "splitVal": "1531",
+    "task": "Knowledge and reasoning evaluation (multiple choice)"
+   },
+   "createdAt": 1792836703000,
+   "updatedAt": 1792836703000
+  },
+  {
+   "id": "m-sequential-adapter",
+   "type": "method",
+   "title": "Sequential Adapter",
+   "summary": "The original adapter: a small bottleneck module inserted after the attention and feed-forward sublayers of every Transformer block. Only the adapters (and layer norms) are trained.",
+   "status": "queued",
+   "family": "PEFT / Additive / Adapter-based",
+   "tags": [
+    "peft",
+    "additive",
+    "adapter"
+   ],
+   "url": "https://arxiv.org/search/?query=Sequential+Adapter+parameter-efficient+fine-tuning&searchtype=all",
+   "notes": "Described in the review *Parameter-Efficient Fine-Tuning Methods for Pretrained Language Models* (Xu et al., 2023). The link opens an arXiv search for the original paper; replace it with the exact paper once you find it.",
+   "links": [
+    "mg0jpuf3murvbquccwjm"
+   ],
+   "media": [],
+   "f": {
+    "code": "```python\nimport torch.nn as nn\n\nclass Adapter(nn.Module):\n    def __init__(self, d, r=64):\n        super().__init__()\n        self.down = nn.Linear(d, r)\n        self.up = nn.Linear(r, d)\n        nn.init.zeros_(self.up.weight); nn.init.zeros_(self.up.bias)\n        self.act = nn.GELU()\n\n    def forward(self, h):\n        return h + self.up(self.act(self.down(h)))\n```",
+    "complexity": "2·d·r params per adapter, 2 adapters per layer",
+    "cons": "- Adds inference latency (cannot be merged into weights)\n- In the review's runs, peak memory was higher than full fine-tuning on RoBERTa-large (about 3×)",
+    "problem": "Full fine-tuning stores a full copy of the model per task. Adapters let many tasks share one frozen backbone.",
+    "pros": "- Stable, well-studied baseline\n- Small per-task storage (~0.5–8% of params)\n- Modules can be swapped or composed",
+    "requirements": "Any Transformer; adapter libraries such as AdapterHub or Hugging Face PEFT",
+    "steps": "1. Freeze all pretrained weights.\n2. After each attention and FFN sublayer, insert an adapter: down-project $d \\to r$, apply a nonlinearity, up-project $r \\to d$.\n3. Add a residual connection: $h \\leftarrow h + W_{up}\\,\\sigma(W_{down} h)$.\n4. Initialize near identity (small $W_{up}$) and train only adapter parameters.",
+    "whenNot": "Latency-critical inference (extra sequential layers); tight memory budgets on large models.",
+    "whenToUse": "Many tasks on one backbone; modular task switching; classic NLU fine-tuning."
+   },
+   "createdAt": 1792836704000,
+   "updatedAt": 1792836704000
+  },
+  {
+   "id": "m-residual-adapter",
+   "type": "method",
+   "title": "Residual Adapter",
+   "summary": "A lighter adapter placement: one adapter per block, placed only after the feed-forward sublayer and its layer normalization.",
+   "status": "queued",
+   "family": "PEFT / Additive / Adapter-based",
+   "tags": [
+    "peft",
+    "additive",
+    "adapter"
+   ],
+   "url": "https://arxiv.org/search/?query=Residual+Adapter+parameter-efficient+fine-tuning&searchtype=all",
+   "notes": "Described in the review *Parameter-Efficient Fine-Tuning Methods for Pretrained Language Models* (Xu et al., 2023). The link opens an arXiv search for the original paper; replace it with the exact paper once you find it.",
+   "links": [
+    "mg0jpuf3murvbquccwjm"
+   ],
+   "media": [],
+   "f": {
+    "complexity": "2·d·r params per layer",
+    "cons": "- Still adds sequential inference latency\n- Not mergeable into the base weights",
+    "problem": "Two adapters per block double the added parameters and latency of the sequential design.",
+    "pros": "- Half the adapter count of the sequential design\n- Similar accuracy in many NLU settings",
+    "requirements": "Any Transformer",
+    "steps": "1. Freeze the backbone.\n2. Insert a single bottleneck adapter after the FFN output and layer norm in each block.\n3. Keep the residual path; train adapter parameters only.",
+    "whenNot": "Tasks where the extra capacity after attention matters.",
+    "whenToUse": "When you want adapters with roughly half the added parameters and latency."
+   },
+   "createdAt": 1792836705000,
+   "updatedAt": 1792836705000
+  },
+  {
+   "id": "m-parallel-adapter",
+   "type": "method",
+   "title": "Parallel Adapter",
+   "summary": "Runs the adapter in parallel with the attention or FFN sublayer instead of after it, adding its output to the sublayer output.",
+   "status": "queued",
+   "family": "PEFT / Additive / Adapter-based",
+   "tags": [
+    "peft",
+    "additive",
+    "adapter"
+   ],
+   "url": "https://arxiv.org/search/?query=Parallel+Adapter+parameter-efficient+fine-tuning&searchtype=all",
+   "notes": "Described in the review *Parameter-Efficient Fine-Tuning Methods for Pretrained Language Models* (Xu et al., 2023). The link opens an arXiv search for the original paper; replace it with the exact paper once you find it.",
+   "links": [
+    "mg0jpuf3murvbquccwjm"
+   ],
+   "media": [],
+   "f": {
+    "complexity": "2·d·r params per adapted sublayer",
+    "cons": "- Still extra compute at inference\n- Extra hyperparameter (scale)",
+    "problem": "Sequential adapters sit on the critical path. A parallel branch is a better fit for unifying adapters with prefix-tuning and LoRA.",
+    "pros": "- Often stronger than sequential adapters at equal budget\n- Branch can run concurrently with the sublayer",
+    "requirements": "Any Transformer",
+    "steps": "1. Freeze the backbone.\n2. For a sublayer $f$, compute $h' = f(x) + s \\cdot W_{up}\\,\\sigma(W_{down} x)$ with scale $s$.\n3. Train only the parallel branch.",
+    "whenNot": "If you need a module that merges into weights at inference (use LoRA).",
+    "whenToUse": "Generation tasks; as a component of MAM Adapter."
+   },
+   "createdAt": 1792836706000,
+   "updatedAt": 1792836706000
+  },
+  {
+   "id": "m-adapterdrop",
+   "type": "method",
+   "title": "AdapterDrop",
+   "summary": "Removes adapters from lower Transformer layers during training and inference to cut compute, with little accuracy loss.",
+   "status": "queued",
+   "family": "PEFT / Additive / Adapter-based",
+   "tags": [
+    "peft",
+    "additive",
+    "adapter",
+    "efficiency"
+   ],
+   "url": "https://arxiv.org/search/?query=AdapterDrop+parameter-efficient+fine-tuning&searchtype=all",
+   "notes": "Described in the review *Parameter-Efficient Fine-Tuning Methods for Pretrained Language Models* (Xu et al., 2023). The link opens an arXiv search for the original paper; replace it with the exact paper once you find it.",
+   "links": [
+    "mg0jpuf3murvbquccwjm"
+   ],
+   "media": [],
+   "f": {
+    "complexity": "Fewer adapters than the base design",
+    "cons": "- Small accuracy drop if too many layers are dropped\n- Requires choosing how many layers to drop",
+    "problem": "Adapters slow down both training and inference.",
+    "pros": "- Faster training and inference\n- Enables shared lower-layer computation across tasks",
+    "requirements": "Adapter setup",
+    "steps": "1. Train adapters while randomly dropping those in the first $n$ layers.\n2. At inference, drop adapters from layers judged unimportant (typically the lowest).\n3. For multi-task inference, share lower-layer computation across tasks.",
+    "whenNot": "When every layer's adaptation is needed for accuracy.",
+    "whenToUse": "Serving many adapters at once; speeding up adapter inference."
+   },
+   "createdAt": 1792836707000,
+   "updatedAt": 1792836707000
+  },
+  {
+   "id": "m-coda",
+   "type": "method",
+   "title": "CoDA (Conditional Adapter)",
+   "summary": "A parallel adapter with conditional computation: a router selects the k most important tokens, which go through the heavy frozen layers, while all tokens pass through the light adapter.",
+   "status": "queued",
+   "family": "PEFT / Additive / Adapter-based",
+   "tags": [
+    "peft",
+    "additive",
+    "adapter",
+    "efficiency"
+   ],
+   "url": "https://arxiv.org/search/?query=CoDA+parameter-efficient+fine-tuning&searchtype=all",
+   "notes": "Described in the review *Parameter-Efficient Fine-Tuning Methods for Pretrained Language Models* (Xu et al., 2023). The link opens an arXiv search for the original paper; replace it with the exact paper once you find it.\n\n> Strengths and weaknesses here are inferred from the mechanism described in the review, not from the original paper. Check them when you read it.",
+   "links": [
+    "mg0jpuf3murvbquccwjm"
+   ],
+   "media": [],
+   "f": {
+    "complexity": "Adapter params + router",
+    "cons": "- Router adds complexity and hyperparameters (k)\n- Token dropping can hurt fine-grained tasks",
+    "problem": "Adapters reduce trainable parameters but not inference cost.",
+    "pros": "- Speeds up inference, not only training\n- Keeps most of the accuracy of a parallel adapter",
+    "requirements": "Custom implementation",
+    "steps": "1. Add a parallel adapter branch to each layer.\n2. A learned router scores tokens and keeps the top-k for the frozen pretrained sublayer.\n3. Remaining tokens are processed only by the adapter.\n4. Train adapters and router.",
+    "whenNot": "Short inputs; tasks that need every token processed by the full model.",
+    "whenToUse": "Long inputs where inference speed matters."
+   },
+   "createdAt": 1792836708000,
+   "updatedAt": 1792836708000
+  },
+  {
+   "id": "m-tiny-attn-adapter",
+   "type": "method",
+   "title": "Tiny-Attn Adapter",
+   "summary": "An adapter whose bottleneck contains a tiny dot-product attention module, so the adapter mixes information across tokens rather than treating each token separately.",
+   "status": "queued",
+   "family": "PEFT / Additive / Adapter-based",
+   "tags": [
+    "peft",
+    "additive",
+    "adapter"
+   ],
+   "url": "https://arxiv.org/search/?query=Tiny-Attn+Adapter+parameter-efficient+fine-tuning&searchtype=all",
+   "notes": "Described in the review *Parameter-Efficient Fine-Tuning Methods for Pretrained Language Models* (Xu et al., 2023). The link opens an arXiv search for the original paper; replace it with the exact paper once you find it.\n\n> Strengths and weaknesses here are inferred from the mechanism described in the review, not from the original paper. Check them when you read it.",
+   "links": [
+    "mg0jpuf3murvbquccwjm"
+   ],
+   "media": [],
+   "f": {
+    "complexity": "Very small per layer",
+    "cons": "- Extra attention compute at inference\n- Less tooling support than standard adapters",
+    "problem": "Standard bottleneck adapters act per token and cannot model token interactions.",
+    "pros": "- Very small parameter count\n- Models token interactions inside the adapter",
+    "requirements": "Custom implementation",
+    "steps": "1. Down-project hidden states to a very small dimension.\n2. Apply tiny multi-head dot-product attention in that space.\n3. Up-project and add back through a residual.\n4. Train only the adapter.",
+    "whenNot": "When simplicity and broad tooling support matter more.",
+    "whenToUse": "Tasks where cross-token adaptation helps at a small parameter budget."
+   },
+   "createdAt": 1792836709000,
+   "updatedAt": 1792836709000
+  },
+  {
+   "id": "m-adapterfusion",
+   "type": "method",
+   "title": "AdapterFusion",
+   "summary": "Combines knowledge from several task-specific adapters with an extra attention-like fusion layer that learns how to weight each adapter for the target task.",
+   "status": "queued",
+   "family": "PEFT / Additive / Adapter-based",
+   "tags": [
+    "peft",
+    "additive",
+    "adapter",
+    "multi-task"
+   ],
+   "url": "https://arxiv.org/search/?query=AdapterFusion+parameter-efficient+fine-tuning&searchtype=all",
+   "notes": "Described in the review *Parameter-Efficient Fine-Tuning Methods for Pretrained Language Models* (Xu et al., 2023). The link opens an arXiv search for the original paper; replace it with the exact paper once you find it.",
+   "links": [
+    "mg0jpuf3murvbquccwjm"
+   ],
+   "media": [],
+   "f": {
+    "complexity": "Fusion layer adds 3 projection matrices per layer",
+    "cons": "- Runs every source adapter at inference\n- Two-stage training",
+    "problem": "Multi-task learning with shared parameters suffers from interference and forgetting.",
+    "pros": "- Avoids catastrophic forgetting\n- Reuses existing adapters without retraining them",
+    "requirements": "Pretrained task adapters (e.g. AdapterHub)",
+    "steps": "1. **Knowledge extraction:** train a separate adapter per source task.\n2. **Knowledge composition:** freeze those adapters and the backbone.\n3. Add a fusion layer per block that attends over the adapters' outputs (query from the hidden state, keys/values from the adapter outputs).\n4. Train only the fusion layers on the target task.",
+    "whenNot": "No useful source adapters exist; tight inference budget (all adapters run).",
+    "whenToUse": "You already have adapters for related tasks and want to reuse them."
+   },
+   "createdAt": 1792836710000,
+   "updatedAt": 1792836710000
+  },
+  {
+   "id": "m-mera",
+   "type": "method",
+   "title": "MerA (Merging Pretrained Adapters)",
+   "summary": "Merges several pretrained adapters into one by summing and averaging their weights, after aligning their parameters with optimal transport. Adds no new trainable parameters.",
+   "status": "queued",
+   "family": "PEFT / Additive / Adapter-based",
+   "tags": [
+    "peft",
+    "additive",
+    "adapter",
+    "merging"
+   ],
+   "url": "https://arxiv.org/search/?query=MerA+parameter-efficient+fine-tuning&searchtype=all",
+   "notes": "Described in the review *Parameter-Efficient Fine-Tuning Methods for Pretrained Language Models* (Xu et al., 2023). The link opens an arXiv search for the original paper; replace it with the exact paper once you find it.\n\n> Strengths and weaknesses here are inferred from the mechanism described in the review, not from the original paper. Check them when you read it.",
+   "links": [
+    "mg0jpuf3murvbquccwjm"
+   ],
+   "media": [],
+   "f": {
+    "complexity": "Same as one adapter",
+    "cons": "- Alignment step adds offline cost\n- Merging unrelated adapters can hurt",
+    "problem": "AdapterFusion is costly at inference because every adapter runs.",
+    "pros": "- One adapter at inference\n- No extra trainable parameters",
+    "requirements": "Pretrained adapters of identical shape",
+    "steps": "1. Collect pretrained adapters with the same architecture.\n2. Align neurons across adapters using optimal transport.\n3. Merge the aligned weights by summation or averaging into a single adapter.\n4. Optionally fine-tune the merged adapter.",
+    "whenNot": "Adapters with different shapes; when the source tasks are unrelated.",
+    "whenToUse": "Few-shot settings with several existing adapters."
+   },
+   "createdAt": 1792836711000,
+   "updatedAt": 1792836711000
+  },
+  {
+   "id": "m-hyperformer",
+   "type": "method",
+   "title": "Hyperformer++",
+   "summary": "A shared hypernetwork generates adapter weights for every task and layer from task and layer embeddings, so tasks share knowledge while keeping specific behaviour.",
+   "status": "queued",
+   "family": "PEFT / Additive / Adapter-based",
+   "tags": [
+    "peft",
+    "additive",
+    "adapter",
+    "multi-task",
+    "hypernetwork"
+   ],
+   "url": "https://arxiv.org/search/?query=Hyperformer%2B%2B+parameter-efficient+fine-tuning&searchtype=all",
+   "notes": "Described in the review *Parameter-Efficient Fine-Tuning Methods for Pretrained Language Models* (Xu et al., 2023). The link opens an arXiv search for the original paper; replace it with the exact paper once you find it.",
+   "links": [
+    "mg0jpuf3murvbquccwjm"
+   ],
+   "media": [],
+   "f": {
+    "complexity": "One shared hypernetwork + small embeddings",
+    "cons": "- Joint multi-task training is required\n- Hypernetwork adds design complexity",
+    "problem": "Separate adapters per task cannot share information; one shared adapter causes interference.",
+    "pros": "- Parameter sharing across tasks and layers\n- Very few parameters per new task",
+    "requirements": "Multi-task training data",
+    "steps": "1. Learn embeddings for each task and each layer position.\n2. Feed them to a shared hypernetwork that outputs the adapter weights.\n3. Train the hypernetwork and embeddings jointly on all tasks; the backbone stays frozen.",
+    "whenNot": "A single task; when per-task modules must be trained independently.",
+    "whenToUse": "Many related tasks trained together."
+   },
+   "createdAt": 1792836712000,
+   "updatedAt": 1792836712000
+  },
+  {
+   "id": "m-adaptersoup",
+   "type": "method",
+   "title": "AdapterSoup",
+   "summary": "At test time, averages the weights of the top-k domain adapters most related to a new domain, chosen by text clustering or similarity.",
+   "status": "queued",
+   "family": "PEFT / Additive / Adapter-based",
+   "tags": [
+    "peft",
+    "additive",
+    "adapter",
+    "merging",
+    "domain-adaptation"
+   ],
+   "url": "https://arxiv.org/search/?query=AdapterSoup+parameter-efficient+fine-tuning&searchtype=all",
+   "notes": "Described in the review *Parameter-Efficient Fine-Tuning Methods for Pretrained Language Models* (Xu et al., 2023). The link opens an arXiv search for the original paper; replace it with the exact paper once you find it.",
+   "links": [
+    "mg0jpuf3murvbquccwjm"
+   ],
+   "media": [],
+   "f": {
+    "complexity": "Same as one adapter",
+    "cons": "- Quality depends on domain selection\n- Weight averaging assumes compatible adapters",
+    "problem": "Generalizing to unseen domains without training a new adapter.",
+    "pros": "- No training at test time\n- One adapter's inference cost",
+    "requirements": "A pool of domain adapters",
+    "steps": "1. Train one adapter per training domain.\n2. For a new domain, select the k closest domains (e.g. clustering of text embeddings).\n3. Average those adapters' weights into one adapter.\n4. Use it without further training.",
+    "whenNot": "When target-domain training data is available (train a dedicated adapter).",
+    "whenToUse": "Out-of-domain inputs where several domain adapters exist."
+   },
+   "createdAt": 1792836713000,
+   "updatedAt": 1792836713000
+  },
+  {
+   "id": "m-warp",
+   "type": "method",
+   "title": "WARP",
+   "summary": "Word-level Adversarial ReProgramming: inserts trainable prompt tokens around the input and learns trainable verbalizer tokens, so a frozen masked LM performs classification through its MLM head.",
+   "status": "queued",
+   "family": "PEFT / Additive / Soft prompt-based",
+   "tags": [
+    "peft",
+    "additive",
+    "soft-prompt"
+   ],
+   "url": "https://arxiv.org/search/?query=WARP+parameter-efficient+fine-tuning&searchtype=all",
+   "notes": "Described in the review *Parameter-Efficient Fine-Tuning Methods for Pretrained Language Models* (Xu et al., 2023). The link opens an arXiv search for the original paper; replace it with the exact paper once you find it.\n\n> Strengths and weaknesses here are inferred from the mechanism described in the review, not from the original paper. Check them when you read it.",
+   "links": [
+    "mg0jpuf3murvbquccwjm"
+   ],
+   "media": [],
+   "f": {
+    "complexity": "(prompt tokens + classes) × d",
+    "cons": "- Limited to MLM-style classification\n- Sensitive to prompt length and initialization",
+    "problem": "Prompting a masked LM with hand-written templates is brittle.",
+    "pros": "- Extremely few parameters\n- Reuses the pretrained MLM head",
+    "requirements": "Masked language model",
+    "steps": "1. Wrap the input in a template with trainable prompt embeddings and a [MASK] token.\n2. Represent each class with a trainable verbalizer embedding.\n3. Score classes by the MLM output at [MASK] against the verbalizers.\n4. Train only prompt and verbalizer embeddings.",
+    "whenNot": "Generation tasks.",
+    "whenToUse": "Classification with masked LMs and small budgets."
+   },
+   "createdAt": 1792836714000,
+   "updatedAt": 1792836714000
+  },
+  {
+   "id": "m-prompt-tuning",
+   "type": "method",
+   "title": "Prompt-tuning",
+   "summary": "Prepends a small number of learnable embedding vectors to the input. Only these soft prompts are trained; the model stays frozen.",
+   "status": "queued",
+   "family": "PEFT / Additive / Soft prompt-based",
+   "tags": [
+    "peft",
+    "additive",
+    "soft-prompt"
+   ],
+   "url": "https://arxiv.org/search/?query=Prompt-tuning+parameter-efficient+fine-tuning&searchtype=all",
+   "notes": "Described in the review *Parameter-Efficient Fine-Tuning Methods for Pretrained Language Models* (Xu et al., 2023). The link opens an arXiv search for the original paper; replace it with the exact paper once you find it.",
+   "links": [
+    "mg0jpuf3murvbquccwjm"
+   ],
+   "media": [],
+   "f": {
+    "code": "```python\nfrom peft import PromptTuningConfig, get_peft_model\n\ncfg = PromptTuningConfig(task_type=\"SEQ_CLS\", num_virtual_tokens=20)\nmodel = get_peft_model(base_model, cfg)\nmodel.print_trainable_parameters()\n```",
+    "complexity": "p · d params (e.g. 20 × 768)",
+    "cons": "- Slow convergence; sensitive to initialization\n- Weaker on smaller models\n- Prompt tokens use context length",
+    "problem": "Storing a full fine-tuned copy per task is costly; discrete prompts are hard to optimize.",
+    "pros": "- Tiny storage per task (p·d params)\n- Mixed-task batching with one model\n- Low memory in the review's runs",
+    "requirements": "Hugging Face PEFT (PromptTuningConfig)",
+    "steps": "1. Freeze the model.\n2. Create $p$ trainable vectors $P \\in \\mathbb{R}^{p \\times d}$.\n3. Feed $[P; E(x)]$ to the model, where $E(x)$ are the input embeddings.\n4. Train $P$ with the task loss.",
+    "whenNot": "Small models; tasks needing deep adaptation.",
+    "whenToUse": "Very large models (gap to full fine-tuning closes with scale); serving many tasks in one batch."
+   },
+   "createdAt": 1792836715000,
+   "updatedAt": 1792836715000
+  },
+  {
+   "id": "m-prefix-tuning",
+   "type": "method",
+   "title": "Prefix-tuning",
+   "summary": "Prepends trainable key and value vectors (a prefix) to every attention layer. During training the prefix is produced by a small MLP for stability; after training only the prefix is kept.",
+   "status": "queued",
+   "family": "PEFT / Additive / Soft prompt-based",
+   "tags": [
+    "peft",
+    "additive",
+    "soft-prompt"
+   ],
+   "url": "https://arxiv.org/search/?query=Prefix-tuning+parameter-efficient+fine-tuning&searchtype=all",
+   "notes": "Described in the review *Parameter-Efficient Fine-Tuning Methods for Pretrained Language Models* (Xu et al., 2023). The link opens an arXiv search for the original paper; replace it with the exact paper once you find it.",
+   "links": [
+    "mg0jpuf3murvbquccwjm"
+   ],
+   "media": [],
+   "f": {
+    "code": "```python\nfrom peft import PrefixTuningConfig, get_peft_model\n\ncfg = PrefixTuningConfig(task_type=\"SEQ_2_SEQ_LM\", num_virtual_tokens=30)\nmodel = get_peft_model(base_model, cfg)\n```",
+    "complexity": "L · 2 · p · d params",
+    "cons": "- Reduces usable sequence length\n- Training can be unstable without the MLP trick",
+    "problem": "Input-level prompts influence the model only through the first layer.",
+    "pros": "- Influences every layer\n- Small storage per task\n- Lower memory than full fine-tuning in the review's runs",
+    "requirements": "Hugging Face PEFT (PrefixTuningConfig)",
+    "steps": "1. Freeze the model.\n2. For each layer, learn prefix keys $P_k$ and values $P_v$.\n3. Attention becomes $\\text{Attn}(Q, [P_k; K], [P_v; V])$.\n4. Reparameterize $P = \\text{MLP}(P')$ during training, then discard the MLP.",
+    "whenNot": "When context length is tight; NLU tasks where LoRA is usually stronger.",
+    "whenToUse": "Generation tasks (summarization, table-to-text); low-data regimes."
+   },
+   "createdAt": 1792836716000,
+   "updatedAt": 1792836716000
+  },
+  {
+   "id": "m-p-tuning",
+   "type": "method",
+   "title": "P-tuning",
+   "summary": "Inserts continuous prompt embeddings into the input template and generates them with a prompt encoder (BiLSTM + MLP), which makes prompt tokens depend on each other.",
+   "status": "queued",
+   "family": "PEFT / Additive / Soft prompt-based",
+   "tags": [
+    "peft",
+    "additive",
+    "soft-prompt"
+   ],
+   "url": "https://arxiv.org/search/?query=P-tuning+parameter-efficient+fine-tuning&searchtype=all",
+   "notes": "Described in the review *Parameter-Efficient Fine-Tuning Methods for Pretrained Language Models* (Xu et al., 2023). The link opens an arXiv search for the original paper; replace it with the exact paper once you find it.",
+   "links": [
+    "mg0jpuf3murvbquccwjm"
+   ],
+   "media": [],
+   "f": {
+    "code": "```python\nfrom peft import PromptEncoderConfig, get_peft_model\n\ncfg = PromptEncoderConfig(task_type=\"SEQ_CLS\", num_virtual_tokens=20, encoder_hidden_size=128)\nmodel = get_peft_model(base_model, cfg)\n```",
+    "complexity": "Prompt encoder params (training); p · d stored",
+    "cons": "- Encoder adds training-time parameters\n- Prompts still consume context length",
+    "problem": "Independently learned prompt vectors optimize poorly and can fall into local minima.",
+    "pros": "- More stable optimization than raw prompt vectors\n- Flexible prompt positions",
+    "requirements": "Hugging Face PEFT (PromptEncoderConfig)",
+    "steps": "1. Define a template with placeholder prompt positions (not only a prefix).\n2. A BiLSTM followed by an MLP maps trainable seeds to prompt embeddings.\n3. Insert the prompt embeddings at the placeholder positions.\n4. Train the prompt encoder (and optionally anchor tokens).",
+    "whenNot": "When simpler prompt-tuning already works at your model scale.",
+    "whenToUse": "NLU tasks such as knowledge probing and SuperGLUE; GPT-style models on NLU."
+   },
+   "createdAt": 1792836717000,
+   "updatedAt": 1792836717000
+  },
+  {
+   "id": "m-spot",
+   "type": "method",
+   "title": "SPoT (Soft Prompt Transfer)",
+   "summary": "Trains soft prompts on one or more source tasks, then uses them to initialize the prompt for a target task. Generic SPoT uses one prompt from a mixture of tasks; targeted SPoT picks the most similar source prompt.",
+   "status": "queued",
+   "family": "PEFT / Additive / Soft prompt-based",
+   "tags": [
+    "peft",
+    "additive",
+    "soft-prompt",
+    "transfer"
+   ],
+   "url": "https://arxiv.org/search/?query=SPoT+parameter-efficient+fine-tuning&searchtype=all",
+   "notes": "Described in the review *Parameter-Efficient Fine-Tuning Methods for Pretrained Language Models* (Xu et al., 2023). The link opens an arXiv search for the original paper; replace it with the exact paper once you find it.",
+   "links": [
+    "mg0jpuf3murvbquccwjm"
+   ],
+   "media": [],
+   "f": {
+    "complexity": "Same as prompt-tuning",
+    "cons": "- Requires training source prompts first\n- Negative transfer if the source is unrelated",
+    "problem": "Prompt-tuning is sensitive to initialization and weak on smaller models.",
+    "pros": "- Better and more stable than random-init prompts\n- Prompt similarity also estimates task transferability",
+    "requirements": "Source-task data",
+    "steps": "1. Train prompts on source tasks.\n2. **Generic:** learn one prompt on a multi-task mixture.\n3. **Targeted:** measure prompt similarity between tasks and pick the best source.\n4. Initialize the target prompt from the source and continue prompt-tuning.",
+    "whenNot": "No related source tasks are available.",
+    "whenToUse": "Low-resource target tasks with related source tasks."
+   },
+   "createdAt": 1792836718000,
+   "updatedAt": 1792836718000
+  },
+  {
+   "id": "m-attempt",
+   "type": "method",
+   "title": "ATTEMPT",
+   "summary": "Attentional Mixtures of Prompt Tuning: learns a new target prompt and combines it with frozen source prompts through an input-dependent attention module.",
+   "status": "queued",
+   "family": "PEFT / Additive / Soft prompt-based",
+   "tags": [
+    "peft",
+    "additive",
+    "soft-prompt",
+    "multi-task"
+   ],
+   "url": "https://arxiv.org/search/?query=ATTEMPT+parameter-efficient+fine-tuning&searchtype=all",
+   "notes": "Described in the review *Parameter-Efficient Fine-Tuning Methods for Pretrained Language Models* (Xu et al., 2023). The link opens an arXiv search for the original paper; replace it with the exact paper once you find it.",
+   "links": [
+    "mg0jpuf3murvbquccwjm"
+   ],
+   "media": [],
+   "f": {
+    "complexity": "Target prompt + small attention module",
+    "cons": "- More moving parts than prompt-tuning\n- Inference needs all source prompts",
+    "problem": "A single transferred prompt cannot adapt to each input.",
+    "pros": "- Instance-level mixing of knowledge\n- Source prompts are reusable",
+    "requirements": "Pretrained source prompts",
+    "steps": "1. Pretrain prompts on large source tasks and freeze them.\n2. Initialize a new target prompt.\n3. For each input, an attention module weights the source prompts and the target prompt.\n4. Train the target prompt and attention module.",
+    "whenNot": "Single-task setups without source prompts.",
+    "whenToUse": "Multi-task and few-shot settings with several source prompts."
+   },
+   "createdAt": 1792836719000,
+   "updatedAt": 1792836719000
+  },
+  {
+   "id": "m-mpt",
+   "type": "method",
+   "title": "MPT (Multitask Prompt Tuning)",
+   "summary": "Distils one shared prompt from multiple source tasks, then adapts it to each target task with a cheap low-rank multiplicative update.",
+   "status": "queued",
+   "family": "PEFT / Additive / Soft prompt-based",
+   "tags": [
+    "peft",
+    "additive",
+    "soft-prompt",
+    "multi-task"
+   ],
+   "url": "https://arxiv.org/search/?query=MPT+parameter-efficient+fine-tuning&searchtype=all",
+   "notes": "Described in the review *Parameter-Efficient Fine-Tuning Methods for Pretrained Language Models* (Xu et al., 2023). The link opens an arXiv search for the original paper; replace it with the exact paper once you find it.",
+   "links": [
+    "mg0jpuf3murvbquccwjm"
+   ],
+   "media": [],
+   "f": {
+    "complexity": "Shared prompt + rank-1 vectors per task",
+    "cons": "- Multi-stage training pipeline\n- Requires multitask source data",
+    "problem": "Reusing many source prompts is expensive and noisy.",
+    "pros": "- Fewer target-task parameters than prompt-tuning\n- Strong transfer across tasks",
+    "requirements": "Multitask source data",
+    "steps": "1. Decompose each source task prompt into a shared prompt and a task-specific low-rank part.\n2. Distil the shared prompt from teacher prompts.\n3. For a target task, learn a rank-1 multiplicative update: $P_t = P^{*} \\odot (u v^{\\top})$.\n4. Train only $u, v$ (and optionally the shared prompt).",
+    "whenNot": "No multitask source data.",
+    "whenToUse": "Many target tasks; parameter budgets below prompt-tuning."
+   },
+   "createdAt": 1792836720000,
+   "updatedAt": 1792836720000
+  },
+  {
+   "id": "m-lst",
+   "type": "method",
+   "title": "LST (Ladder Side-Tuning)",
+   "summary": "Trains a small separate side network that reads intermediate activations from the frozen backbone through shortcut (ladder) connections. Gradients never flow through the backbone.",
+   "status": "queued",
+   "family": "PEFT / Additive / Others",
+   "tags": [
+    "peft",
+    "additive",
+    "memory-efficient"
+   ],
+   "url": "https://arxiv.org/search/?query=LST+parameter-efficient+fine-tuning&searchtype=all",
+   "notes": "Described in the review *Parameter-Efficient Fine-Tuning Methods for Pretrained Language Models* (Xu et al., 2023). The link opens an arXiv search for the original paper; replace it with the exact paper once you find it.",
+   "links": [
+    "mg0jpuf3murvbquccwjm"
+   ],
+   "media": [],
+   "f": {
+    "complexity": "Side network params (a fraction of the backbone)",
+    "cons": "- Side network adds inference compute\n- Accuracy can trail LoRA or adapters",
+    "problem": "Most PEFT methods save parameters but still backpropagate through the whole model, so activation memory stays high.",
+    "pros": "- Large training-memory savings\n- No backprop through the backbone",
+    "requirements": "Custom implementation",
+    "steps": "1. Freeze the backbone and run it forward.\n2. Build a lightweight side network (often a pruned copy of the backbone).\n3. Feed downsampled backbone activations into each side layer.\n4. Backpropagate only through the side network.",
+    "whenNot": "When top accuracy matters more than memory.",
+    "whenToUse": "Training memory is the bottleneck."
+   },
+   "createdAt": 1792836721000,
+   "updatedAt": 1792836721000
+  },
+  {
+   "id": "m-ia3",
+   "type": "method",
+   "title": "(IA)³",
+   "summary": "Infused Adapter by Inhibiting and Amplifying Inner Activations: learns three vectors per layer that rescale attention keys, values and FFN activations elementwise.",
+   "status": "queued",
+   "family": "PEFT / Additive / Others",
+   "tags": [
+    "peft",
+    "additive",
+    "rescaling"
+   ],
+   "url": "https://arxiv.org/search/?query=%28IA%29%C2%B3+parameter-efficient+fine-tuning&searchtype=all",
+   "notes": "Described in the review *Parameter-Efficient Fine-Tuning Methods for Pretrained Language Models* (Xu et al., 2023). The link opens an arXiv search for the original paper; replace it with the exact paper once you find it.",
+   "links": [
+    "mg0jpuf3murvbquccwjm"
+   ],
+   "media": [],
+   "f": {
+    "code": "```python\nfrom peft import IA3Config, get_peft_model\n\ncfg = IA3Config(task_type=\"CAUSAL_LM\",\n                target_modules=[\"k_proj\", \"v_proj\", \"down_proj\"],\n                feedforward_modules=[\"down_proj\"])\nmodel = get_peft_model(base_model, cfg)\n```",
+    "complexity": "L · (2·d_k + d_ff) params",
+    "cons": "- Lower accuracy than LoRA on harder tasks (about 2–4 MMLU points below full fine-tuning in the review)\n- Limited expressiveness",
+    "problem": "Even LoRA has more parameters than needed for many tasks; few-shot settings need very small updates.",
+    "pros": "- About 0.01% trainable parameters\n- Mergeable, so no inference overhead\n- Lowered LLaMA-7B memory by about 24% in the review",
+    "requirements": "Hugging Face PEFT (IA3Config)",
+    "steps": "1. Freeze the model.\n2. Learn vectors $l_k, l_v \\in \\mathbb{R}^{d_k}$ and $l_{ff} \\in \\mathbb{R}^{d_{ff}}$ per layer, initialized to ones.\n3. Attention: $\\text{softmax}\\big(Q (l_k \\odot K)^{\\top}\\big)(l_v \\odot V)$.\n4. FFN: $(l_{ff} \\odot \\gamma(W_1 x)) W_2$.\n5. Train only the vectors; they can be merged into weights.",
+    "whenNot": "Tasks that need substantial new capacity.",
+    "whenToUse": "Few-shot fine-tuning; extremely small budgets; large LLMs."
+   },
+   "createdAt": 1792836722000,
+   "updatedAt": 1792836722000
+  },
+  {
+   "id": "m-pasta",
+   "type": "method",
+   "title": "PASTA",
+   "summary": "Parameter-efficient tuning with Special Token Adaptation: adds trainable vectors only to the representations of special tokens (such as [CLS] and [SEP]) at each layer.",
+   "status": "queued",
+   "family": "PEFT / Additive / Others",
+   "tags": [
+    "peft",
+    "additive",
+    "rescaling"
+   ],
+   "url": "https://arxiv.org/search/?query=PASTA+parameter-efficient+fine-tuning&searchtype=all",
+   "notes": "Described in the review *Parameter-Efficient Fine-Tuning Methods for Pretrained Language Models* (Xu et al., 2023). The link opens an arXiv search for the original paper; replace it with the exact paper once you find it.\n\n> Strengths and weaknesses here are inferred from the mechanism described in the review, not from the original paper. Check them when you read it.",
+   "links": [
+    "mg0jpuf3murvbquccwjm"
+   ],
+   "media": [],
+   "f": {
+    "complexity": "L · (#special tokens) · d",
+    "cons": "- Relies on special tokens carrying task information\n- Less flexible than LoRA",
+    "problem": "Find an extremely small set of parameters that still steers a model.",
+    "pros": "- Very few parameters\n- Simple to implement",
+    "requirements": "Encoder model (e.g. BERT, RoBERTa)",
+    "steps": "1. Freeze the model.\n2. For each layer, add a trainable vector to the hidden state of each special token.\n3. Train only these vectors.",
+    "whenNot": "Decoder-only generation where special tokens play a small role.",
+    "whenToUse": "NLU with encoder models; minimal budgets."
+   },
+   "createdAt": 1792836723000,
+   "updatedAt": 1792836723000
+  },
+  {
+   "id": "m-attentionfusion",
+   "type": "method",
+   "title": "AttentionFusion",
+   "summary": "A late-fusion method that learns attention weights over token representations from different layers, then combines them for the task.",
+   "status": "queued",
+   "family": "PEFT / Additive / Others",
+   "tags": [
+    "peft",
+    "additive",
+    "layer-fusion"
+   ],
+   "url": "https://arxiv.org/search/?query=AttentionFusion+parameter-efficient+fine-tuning&searchtype=all",
+   "notes": "Described in the review *Parameter-Efficient Fine-Tuning Methods for Pretrained Language Models* (Xu et al., 2023). The link opens an arXiv search for the original paper; replace it with the exact paper once you find it.\n\n> Strengths and weaknesses here are inferred from the mechanism described in the review, not from the original paper. Check them when you read it.",
+   "links": [
+    "mg0jpuf3murvbquccwjm"
+   ],
+   "media": [],
+   "f": {
+    "complexity": "Small fusion module",
+    "cons": "- Adapts only on top of the model\n- Less effective for generation",
+    "problem": "Task-relevant information is spread across layers; using only the last layer wastes it.",
+    "pros": "- Uses multi-layer information\n- Backbone untouched",
+    "requirements": "Access to all hidden states",
+    "steps": "1. Freeze the backbone and collect hidden states from all layers.\n2. Learn attention weights over layers (per token).\n3. Combine the weighted representations and feed a task head.\n4. Train the fusion weights and head.",
+    "whenNot": "Tasks needing changes inside the backbone.",
+    "whenToUse": "Probing or adapting with a frozen encoder."
+   },
+   "createdAt": 1792836724000,
+   "updatedAt": 1792836724000
+  },
+  {
+   "id": "m-hadamard-adapter",
+   "type": "method",
+   "title": "Hadamard Adapter",
+   "summary": "Applies a learned weight vector and bias vector elementwise (Hadamard product) to the output of multi-head attention in each layer.",
+   "status": "queued",
+   "family": "PEFT / Additive / Others",
+   "tags": [
+    "peft",
+    "additive",
+    "rescaling"
+   ],
+   "url": "https://arxiv.org/search/?query=Hadamard+Adapter+parameter-efficient+fine-tuning&searchtype=all",
+   "notes": "Described in the review *Parameter-Efficient Fine-Tuning Methods for Pretrained Language Models* (Xu et al., 2023). The link opens an arXiv search for the original paper; replace it with the exact paper once you find it.\n\n> Strengths and weaknesses here are inferred from the mechanism described in the review, not from the original paper. Check them when you read it.",
+   "links": [
+    "mg0jpuf3murvbquccwjm"
+   ],
+   "media": [],
+   "f": {
+    "complexity": "2·d per layer",
+    "cons": "- Limited expressiveness\n- Less evidence on large decoder models",
+    "problem": "Reduce adapter parameters to the minimum while keeping per-layer control.",
+    "pros": "- About 2d params per layer\n- Mergeable-like simplicity",
+    "requirements": "Custom implementation",
+    "steps": "1. Freeze the model.\n2. After multi-head attention in each layer, compute $h' = w \\odot h + b$.\n3. Train $w$ and $b$ (one pair per layer).",
+    "whenNot": "Tasks needing significant new capacity.",
+    "whenToUse": "Very small budgets on encoder NLU."
+   },
+   "createdAt": 1792836725000,
+   "updatedAt": 1792836725000
+  },
+  {
+   "id": "m-bitfit",
+   "type": "method",
+   "title": "BitFit",
+   "summary": "Fine-tunes only the bias terms of the model (plus the task head). Everything else stays frozen.",
+   "status": "queued",
+   "family": "PEFT / Partial / Bias update",
+   "tags": [
+    "peft",
+    "partial",
+    "sparse"
+   ],
+   "url": "https://arxiv.org/search/?query=BitFit+parameter-efficient+fine-tuning&searchtype=all",
+   "notes": "Described in the review *Parameter-Efficient Fine-Tuning Methods for Pretrained Language Models* (Xu et al., 2023). The link opens an arXiv search for the original paper; replace it with the exact paper once you find it.",
+   "links": [
+    "mg0jpuf3murvbquccwjm"
+   ],
+   "media": [],
+   "f": {
+    "code": "```python\nfor name, p in model.named_parameters():\n    p.requires_grad = name.endswith(\".bias\") or \"classifier\" in name\n```",
+    "complexity": "Number of bias parameters (~0.08% for BERT)",
+    "cons": "- Not applicable to bias-free architectures\n- Lags LoRA on larger or harder tasks",
+    "problem": "Show that a tiny, fixed subset of parameters is enough for many tasks.",
+    "pros": "- About 0.05–0.1% of parameters\n- Trivial to implement\n- Lower memory than full fine-tuning in the review",
+    "requirements": "Any framework",
+    "steps": "1. Freeze all weight matrices.\n2. Unfreeze every bias vector (attention, FFN, layer norm) and the classifier.\n3. Train as usual.",
+    "whenNot": "Models without bias terms (many modern LLMs, e.g. LLaMA); hard generation tasks.",
+    "whenToUse": "Small and medium encoders; quick baselines; low-storage setups."
+   },
+   "createdAt": 1792836726000,
+   "updatedAt": 1792836726000
+  },
+  {
+   "id": "m-u-s-bitfit",
+   "type": "method",
+   "title": "U-BitFit / S-BitFit",
+   "summary": "Use neural architecture search and pruning to choose which bias parameters to train. U-BitFit prunes individual biases (unstructured); S-BitFit prunes whole bias vectors (structured).",
+   "status": "queued",
+   "family": "PEFT / Partial / Bias update",
+   "tags": [
+    "peft",
+    "partial",
+    "sparse",
+    "nas"
+   ],
+   "url": "https://arxiv.org/search/?query=U-BitFit+%2F+S-BitFit+parameter-efficient+fine-tuning&searchtype=all",
+   "notes": "Described in the review *Parameter-Efficient Fine-Tuning Methods for Pretrained Language Models* (Xu et al., 2023). The link opens an arXiv search for the original paper; replace it with the exact paper once you find it.\n\n> Strengths and weaknesses here are inferred from the mechanism described in the review, not from the original paper. Check them when you read it.",
+   "links": [
+    "mg0jpuf3murvbquccwjm"
+   ],
+   "media": [],
+   "f": {
+    "complexity": "Subset of bias params",
+    "cons": "- Extra search cost\n- Same limits as BitFit",
+    "problem": "BitFit trains all biases, but many of them may be unnecessary.",
+    "pros": "- Even smaller than BitFit\n- Structured version keeps memory layout simple",
+    "requirements": "Custom implementation",
+    "steps": "1. Start from BitFit.\n2. Score bias parameters by importance (NAS/pruning criteria).\n3. **U-BitFit:** keep the top individual entries.\n4. **S-BitFit:** keep the top bias vectors.\n5. Fine-tune the selected set.",
+    "whenNot": "Bias-free models.",
+    "whenToUse": "When you need fewer trainable parameters than BitFit."
+   },
+   "createdAt": 1792836727000,
+   "updatedAt": 1792836727000
+  },
+  {
+   "id": "m-threshold-mask",
+   "type": "method",
+   "title": "Threshold-Mask",
+   "summary": "Learns a binary mask over the frozen pretrained weights. A real-valued score per weight is thresholded to decide which weights stay; only the scores are trained.",
+   "status": "queued",
+   "family": "PEFT / Partial / Pretrained weight masking",
+   "tags": [
+    "peft",
+    "partial",
+    "sparse",
+    "masking"
+   ],
+   "url": "https://arxiv.org/search/?query=Threshold-Mask+parameter-efficient+fine-tuning&searchtype=all",
+   "notes": "Described in the review *Parameter-Efficient Fine-Tuning Methods for Pretrained Language Models* (Xu et al., 2023). The link opens an arXiv search for the original paper; replace it with the exact paper once you find it.\n\n> Strengths and weaknesses here are inferred from the mechanism described in the review, not from the original paper. Check them when you read it.",
+   "links": [
+    "mg0jpuf3murvbquccwjm"
+   ],
+   "media": [],
+   "f": {
+    "complexity": "One score per weight (training)",
+    "cons": "- Score tensor as large as the model during training\n- Accuracy can trail full fine-tuning",
+    "problem": "Adapt a model without changing any weight values.",
+    "pros": "- Per-task storage is a bit-mask\n- Weights never change",
+    "requirements": "Custom implementation",
+    "steps": "1. Assign a real-valued score to each pretrained weight.\n2. Binarize with a global threshold: $M = \\mathbb{1}[s > \\tau]$.\n3. Use $W \\odot M$ in the forward pass; train scores with a straight-through estimator.\n4. Store only the binary mask per task.",
+    "whenNot": "Training memory is limited (scores are as large as the model).",
+    "whenToUse": "Storage-efficient multi-task deployment (1 bit per weight)."
+   },
+   "createdAt": 1792836728000,
+   "updatedAt": 1792836728000
+  },
+  {
+   "id": "m-fish-mask",
+   "type": "method",
+   "title": "FISH Mask",
+   "summary": "Selects the top-k parameters by their Fisher information (estimated from gradients on task data) and fine-tunes only those.",
+   "status": "queued",
+   "family": "PEFT / Partial / Pretrained weight masking",
+   "tags": [
+    "peft",
+    "partial",
+    "sparse",
+    "masking",
+    "fisher"
+   ],
+   "url": "https://arxiv.org/search/?query=FISH+Mask+parameter-efficient+fine-tuning&searchtype=all",
+   "notes": "Described in the review *Parameter-Efficient Fine-Tuning Methods for Pretrained Language Models* (Xu et al., 2023). The link opens an arXiv search for the original paper; replace it with the exact paper once you find it.",
+   "links": [
+    "mg0jpuf3murvbquccwjm"
+   ],
+   "media": [],
+   "f": {
+    "complexity": "k params",
+    "cons": "- Sparse updates are hard to accelerate on GPUs\n- Fisher estimation adds a preprocessing pass",
+    "problem": "Pick a fixed sparse subset of parameters that matters most for the task.",
+    "pros": "- Principled importance criterion\n- Sparse updates are cheap to communicate",
+    "requirements": "Gradient access for Fisher estimation",
+    "steps": "1. Run a few batches and estimate Fisher information per parameter: $F_i \\approx \\mathbb{E}[(\\partial \\mathcal{L}/\\partial \\theta_i)^2]$.\n2. Keep the top-k parameters as a mask.\n3. Fine-tune only masked parameters.",
+    "whenNot": "When a dense low-rank method (LoRA) is easier to deploy.",
+    "whenToUse": "Distributed or federated training where sparse updates reduce communication."
+   },
+   "createdAt": 1792836729000,
+   "updatedAt": 1792836729000
+  },
+  {
+   "id": "m-lt-sft",
+   "type": "method",
+   "title": "LT-SFT (Lottery Ticket Sparse Fine-Tuning)",
+   "summary": "Inspired by the lottery ticket hypothesis: fully fine-tune once, keep the k parameters that changed most, reset the rest, and fine-tune again with only those k trainable.",
+   "status": "queued",
+   "family": "PEFT / Partial / Delta weight masking",
+   "tags": [
+    "peft",
+    "partial",
+    "sparse",
+    "cross-lingual"
+   ],
+   "url": "https://arxiv.org/search/?query=LT-SFT+parameter-efficient+fine-tuning&searchtype=all",
+   "notes": "Described in the review *Parameter-Efficient Fine-Tuning Methods for Pretrained Language Models* (Xu et al., 2023). The link opens an arXiv search for the original paper; replace it with the exact paper once you find it.\n\n> Strengths and weaknesses here are inferred from the mechanism described in the review, not from the original paper. Check them when you read it.",
+   "links": [
+    "mg0jpuf3murvbquccwjm"
+   ],
+   "media": [],
+   "f": {
+    "complexity": "k params (sparse)",
+    "cons": "- Requires a full fine-tuning run first\n- Two training phases",
+    "problem": "Find a small, composable set of task or language updates.",
+    "pros": "- Sparse, composable updates\n- Strong cross-lingual results",
+    "requirements": "Compute for one full fine-tuning run",
+    "steps": "1. Fine-tune the full model.\n2. Select the k parameters with the largest change $|\\theta_{ft} - \\theta_0|$.\n3. Reset all parameters to pretrained values.\n4. Fine-tune again, updating only the selected k.\n5. Store the sparse difference vector.",
+    "whenNot": "When full fine-tuning even once is too expensive.",
+    "whenToUse": "Cross-lingual transfer: compose a language update and a task update."
+   },
+   "createdAt": 1792836730000,
+   "updatedAt": 1792836730000
+  },
+  {
+   "id": "m-child-tuning",
+   "type": "method",
+   "title": "Child-Tuning (F / D)",
+   "summary": "Updates only a subset of parameters (the child network) by masking gradients. Child-Tuning_F samples a random Bernoulli mask (task-free); Child-Tuning_D picks parameters by Fisher information (task-driven).",
+   "status": "queued",
+   "family": "PEFT / Partial / Delta weight masking",
+   "tags": [
+    "peft",
+    "partial",
+    "sparse",
+    "masking"
+   ],
+   "url": "https://arxiv.org/search/?query=Child-Tuning+parameter-efficient+fine-tuning&searchtype=all",
+   "notes": "Described in the review *Parameter-Efficient Fine-Tuning Methods for Pretrained Language Models* (Xu et al., 2023). The link opens an arXiv search for the original paper; replace it with the exact paper once you find it.",
+   "links": [
+    "mg0jpuf3murvbquccwjm"
+   ],
+   "media": [],
+   "f": {
+    "complexity": "Full model stored per task",
+    "cons": "- Stores full gradients, so little memory saving\n- In the review, Child-Tuning_D used more memory than full fine-tuning",
+    "problem": "Full fine-tuning overfits small datasets and generalizes worse.",
+    "pros": "- Better generalization than vanilla fine-tuning\n- Simple drop-in change to the optimizer step",
+    "requirements": "Custom optimizer wrapper",
+    "steps": "1. **F (task-free):** each step, sample a Bernoulli mask with probability $p$ over gradients.\n2. **D (task-driven):** compute Fisher information once and fix a mask of the most important parameters.\n3. Multiply gradients by the mask (and rescale) before the optimizer step.",
+    "whenNot": "When saving memory or storage is the goal.",
+    "whenToUse": "Improving generalization of fine-tuning on small datasets."
+   },
+   "createdAt": 1792836731000,
+   "updatedAt": 1792836731000
+  },
+  {
+   "id": "m-diff-pruning",
+   "type": "method",
+   "title": "Diff Pruning",
+   "summary": "Learns a task-specific difference vector added to the frozen pretrained weights, with a differentiable L0 penalty that makes the difference sparse.",
+   "status": "queued",
+   "family": "PEFT / Partial / Delta weight masking",
+   "tags": [
+    "peft",
+    "partial",
+    "sparse"
+   ],
+   "url": "https://arxiv.org/search/?query=Diff+Pruning+parameter-efficient+fine-tuning&searchtype=all",
+   "notes": "Described in the review *Parameter-Efficient Fine-Tuning Methods for Pretrained Language Models* (Xu et al., 2023). The link opens an arXiv search for the original paper; replace it with the exact paper once you find it.",
+   "links": [
+    "mg0jpuf3murvbquccwjm"
+   ],
+   "media": [],
+   "f": {
+    "complexity": "Model-sized during training; ~0.5% stored",
+    "cons": "- Training memory exceeds full fine-tuning\n- Sparse updates are hard to accelerate",
+    "problem": "Store only a sparse per-task change instead of a full model copy.",
+    "pros": "- Very sparse per-task updates (~0.5%)\n- Can match full fine-tuning on GLUE",
+    "requirements": "Custom implementation",
+    "steps": "1. Parameterize task weights as $\\theta_\\tau = \\theta_0 + \\delta_\\tau$.\n2. Decompose $\\delta_\\tau = z_\\tau \\odot w_\\tau$ with a relaxed binary mask $z_\\tau$ (hard-concrete).\n3. Minimize task loss $+ \\lambda \\|\\delta_\\tau\\|_0$ (relaxed).\n4. After training, keep only non-zero entries of $\\delta_\\tau$.",
+    "whenNot": "Limited training memory (δ, mask and gradients are model-sized).",
+    "whenToUse": "Storage-limited multi-task deployment."
+   },
+   "createdAt": 1792836732000,
+   "updatedAt": 1792836732000
+  },
+  {
+   "id": "m-sam",
+   "type": "method",
+   "title": "SAM (Second-order Approximation Method)",
+   "summary": "Chooses which delta weights to tune analytically, using a second-order Taylor approximation of the loss to estimate each parameter's benefit.",
+   "status": "queued",
+   "family": "PEFT / Partial / Delta weight masking",
+   "tags": [
+    "peft",
+    "partial",
+    "sparse"
+   ],
+   "url": "https://arxiv.org/search/?query=SAM+parameter-efficient+fine-tuning&searchtype=all",
+   "notes": "Described in the review *Parameter-Efficient Fine-Tuning Methods for Pretrained Language Models* (Xu et al., 2023). The link opens an arXiv search for the original paper; replace it with the exact paper once you find it.\n\n> Strengths and weaknesses here are inferred from the mechanism described in the review, not from the original paper. Check them when you read it.",
+   "links": [
+    "mg0jpuf3murvbquccwjm"
+   ],
+   "media": [],
+   "f": {
+    "complexity": "Selected subset of params",
+    "cons": "- Requires gradient or curvature estimates\n- Sparse updates are hard to accelerate",
+    "problem": "Heuristic or random selection of sparse parameters is not principled.",
+    "pros": "- Theoretically grounded selection\n- Unifies several sparse methods under one view",
+    "requirements": "Gradient access",
+    "steps": "1. Approximate the loss change from updating each parameter with a second-order Taylor expansion.\n2. Solve for the parameters with the largest estimated loss reduction.\n3. Fine-tune only those parameters.",
+    "whenNot": "When implementation simplicity matters more.",
+    "whenToUse": "Sparse fine-tuning where a principled selection matters."
+   },
+   "createdAt": 1792836733000,
+   "updatedAt": 1792836733000
+  },
+  {
+   "id": "m-intrinsic-said",
+   "type": "method",
+   "title": "Intrinsic SAID",
+   "summary": "Structure-Aware Intrinsic Dimension: optimizes a tiny vector in a low-dimensional subspace that is projected to the full weight update with a fast random (Fastfood) transform.",
+   "status": "queued",
+   "family": "PEFT / Reparameterized / Low-rank decomposition",
+   "tags": [
+    "peft",
+    "reparameterized",
+    "low-rank",
+    "intrinsic-dimension"
+   ],
+   "url": "https://arxiv.org/search/?query=Intrinsic+SAID+parameter-efficient+fine-tuning&searchtype=all",
+   "notes": "Described in the review *Parameter-Efficient Fine-Tuning Methods for Pretrained Language Models* (Xu et al., 2023). The link opens an arXiv search for the original paper; replace it with the exact paper once you find it.",
+   "links": [
+    "mg0jpuf3murvbquccwjm"
+   ],
+   "media": [],
+   "f": {
+    "complexity": "k params (e.g. a few thousand)",
+    "cons": "- Projection adds compute and memory\n- Lower accuracy than LoRA in practice",
+    "problem": "Shows that fine-tuning has a low intrinsic dimension, so updates can live in a much smaller space.",
+    "pros": "- Very few trainable parameters\n- Strong theoretical insight",
+    "requirements": "Custom implementation",
+    "steps": "1. Freeze $\\theta_0$.\n2. Learn a vector $z \\in \\mathbb{R}^{k}$ with $k \\ll D$, plus per-layer scales.\n3. Set $\\theta = \\theta_0 + P z$, where $P$ is a fixed Fastfood projection.\n4. Train only $z$ and the scales.",
+    "whenNot": "Practical large-model fine-tuning (projection is costly; LoRA is simpler).",
+    "whenToUse": "Research on intrinsic dimension; extreme parameter budgets."
+   },
+   "createdAt": 1792836734000,
+   "updatedAt": 1792836734000
+  },
+  {
+   "id": "m-lora",
+   "type": "method",
+   "title": "LoRA (Low-Rank Adaptation)",
+   "summary": "Freezes the pretrained weights and learns each weight update as a product of two low-rank matrices. After training the update merges into the weights, so inference cost is unchanged.",
+   "status": "queued",
+   "family": "PEFT / Reparameterized / Low-rank decomposition",
+   "tags": [
+    "peft",
+    "reparameterized",
+    "low-rank",
+    "lora"
+   ],
+   "url": "https://arxiv.org/search/?query=LoRA+parameter-efficient+fine-tuning&searchtype=all",
+   "notes": "Described in the review *Parameter-Efficient Fine-Tuning Methods for Pretrained Language Models* (Xu et al., 2023). The link opens an arXiv search for the original paper; replace it with the exact paper once you find it.",
+   "links": [
+    "mg0jpuf3murvbquccwjm"
+   ],
+   "media": [],
+   "f": {
+    "code": "```python\nfrom peft import LoraConfig, get_peft_model\n\ncfg = LoraConfig(r=8, lora_alpha=16, lora_dropout=0.05,\n                 target_modules=[\"q_proj\", \"v_proj\"], task_type=\"CAUSAL_LM\")\nmodel = get_peft_model(base_model, cfg)\nmodel.print_trainable_parameters()\n# after training\nmerged = model.merge_and_unload()\n```",
+    "complexity": "r · (d + k) params per adapted matrix",
+    "cons": "- Rank and target modules need tuning\n- About 2 MMLU points below full fine-tuning on LLaMA in the review\n- Fixed rank for every layer",
+    "problem": "Full fine-tuning of large models needs huge memory and storage; adapters add inference latency.",
+    "pros": "- No added inference latency after merging\n- ~0.1–1% trainable params\n- Lowered LLaMA-7B memory by about 26% and 13B by about 39% in the review\n- Huge ecosystem support",
+    "requirements": "Hugging Face PEFT (LoraConfig)",
+    "steps": "1. Freeze $W_0 \\in \\mathbb{R}^{d \\times k}$.\n2. Add $\\Delta W = B A$ with $B \\in \\mathbb{R}^{d \\times r}$, $A \\in \\mathbb{R}^{r \\times k}$, $r \\ll \\min(d,k)$.\n3. Initialize $A$ randomly and $B = 0$, so $\\Delta W = 0$ at the start.\n4. Forward: $h = W_0 x + \\frac{\\alpha}{r} B A x$.\n5. Train $A, B$ (usually on $W_q, W_v$ or all linear layers).\n6. Merge for inference: $W = W_0 + \\frac{\\alpha}{r} B A$.\n\n$$h = W_0 x + \\frac{\\alpha}{r} B A x$$",
+    "whenNot": "Tasks needing very different knowledge (full fine-tuning may win); when memory is extremely tight (use QLoRA).",
+    "whenToUse": "The default PEFT choice for LLMs and diffusion models; many adapters on one base model."
+   },
+   "createdAt": 1792836735000,
+   "updatedAt": 1792836735000
+  },
+  {
+   "id": "m-krona",
+   "type": "method",
+   "title": "KronA",
+   "summary": "Replaces LoRA's low-rank product with a Kronecker product of two small matrices, which can represent higher-rank updates with a similar parameter count.",
+   "status": "queued",
+   "family": "PEFT / Reparameterized / Low-rank decomposition",
+   "tags": [
+    "peft",
+    "reparameterized",
+    "low-rank",
+    "kronecker"
+   ],
+   "url": "https://arxiv.org/search/?query=KronA+parameter-efficient+fine-tuning&searchtype=all",
+   "notes": "Described in the review *Parameter-Efficient Fine-Tuning Methods for Pretrained Language Models* (Xu et al., 2023). The link opens an arXiv search for the original paper; replace it with the exact paper once you find it.\n\n> Strengths and weaknesses here are inferred from the mechanism described in the review, not from the original paper. Check them when you read it.",
+   "links": [
+    "mg0jpuf3murvbquccwjm"
+   ],
+   "media": [],
+   "f": {
+    "complexity": "Size of the two Kronecker factors",
+    "cons": "- Factor shapes must divide the weight shape\n- Less tooling support",
+    "problem": "A low-rank product limits the rank of the update.",
+    "pros": "- Higher-rank updates at the same budget\n- Mergeable, no inference overhead",
+    "requirements": "Custom implementation",
+    "steps": "1. Freeze $W_0$.\n2. Learn small matrices $A_k$ and $B_k$.\n3. Set $\\Delta W = A_k \\otimes B_k$ (Kronecker product).\n4. Compute $\\Delta W x$ efficiently without materializing it, then merge after training.",
+    "whenNot": "When ecosystem support matters (LoRA tooling is broader).",
+    "whenToUse": "When LoRA's rank limit hurts at a fixed budget."
+   },
+   "createdAt": 1792836736000,
+   "updatedAt": 1792836736000
+  },
+  {
+   "id": "m-dylora",
+   "type": "method",
+   "title": "DyLoRA",
+   "summary": "Trains LoRA over a range of ranks at once by sampling a rank each step and using only the first r rows and columns, so one model works at any rank in the range.",
+   "status": "queued",
+   "family": "PEFT / Reparameterized / LoRA derivatives / Low-rank adjustment",
+   "tags": [
+    "peft",
+    "reparameterized",
+    "lora",
+    "rank"
+   ],
+   "url": "https://arxiv.org/search/?query=DyLoRA+parameter-efficient+fine-tuning&searchtype=all",
+   "notes": "Described in the review *Parameter-Efficient Fine-Tuning Methods for Pretrained Language Models* (Xu et al., 2023). The link opens an arXiv search for the original paper; replace it with the exact paper once you find it.",
+   "links": [
+    "mg0jpuf3murvbquccwjm"
+   ],
+   "media": [],
+   "f": {
+    "complexity": "Same as LoRA at r_max",
+    "cons": "- Each rank may be slightly worse than a dedicated run\n- More complex training",
+    "problem": "LoRA's best rank must be found by search, and a trained module works at one rank only.",
+    "pros": "- No rank search\n- One training run serves many ranks",
+    "requirements": "Custom implementation",
+    "steps": "1. Choose a rank range $[r_{min}, r_{max}]$.\n2. Each step, sample $b$ in the range.\n3. Use truncated matrices $B_{:, :b}$ and $A_{:b, :}$ for the forward pass.\n4. Update the truncated parts.\n5. At inference, pick any rank in the range.",
+    "whenNot": "When the rank is already known.",
+    "whenToUse": "When you don't know the best rank or need several ranks for different devices."
+   },
+   "createdAt": 1792836737000,
+   "updatedAt": 1792836737000
+  },
+  {
+   "id": "m-adalora",
+   "type": "method",
+   "title": "AdaLoRA",
+   "summary": "Allocates the rank budget across weight matrices adaptively. Updates are parameterized in an SVD-like form, and singular values with low importance are pruned during training.",
+   "status": "queued",
+   "family": "PEFT / Reparameterized / LoRA derivatives / Low-rank adjustment",
+   "tags": [
+    "peft",
+    "reparameterized",
+    "lora",
+    "rank"
+   ],
+   "url": "https://arxiv.org/search/?query=AdaLoRA+parameter-efficient+fine-tuning&searchtype=all",
+   "notes": "Described in the review *Parameter-Efficient Fine-Tuning Methods for Pretrained Language Models* (Xu et al., 2023). The link opens an arXiv search for the original paper; replace it with the exact paper once you find it.",
+   "links": [
+    "mg0jpuf3murvbquccwjm"
+   ],
+   "media": [],
+   "f": {
+    "code": "```python\nfrom peft import AdaLoraConfig, get_peft_model\n\ncfg = AdaLoraConfig(init_r=12, target_r=8, tinit=200, tfinal=1000,\n                    deltaT=10, total_step=5000,\n                    target_modules=[\"q_proj\", \"v_proj\"], task_type=\"CAUSAL_LM\")\nmodel = get_peft_model(base_model, cfg)\n```",
+    "complexity": "Budgeted total rank across matrices",
+    "cons": "- More hyperparameters (budget schedule, regularization)\n- Slower training than LoRA",
+    "problem": "Uniform rank everywhere wastes budget on unimportant matrices.",
+    "pros": "- Better accuracy than LoRA at the same budget in many studies\n- Lower memory than full fine-tuning in the review",
+    "requirements": "Hugging Face PEFT (AdaLoraConfig)",
+    "steps": "1. Parameterize $\\Delta W = P \\Lambda Q$, with $\\Lambda$ diagonal (singular values).\n2. Add an orthogonality regularizer: $\\|P^{\\top}P - I\\|_F^2 + \\|QQ^{\\top} - I\\|_F^2$.\n3. Score each singular triplet by a sensitivity-based importance.\n4. Following a budget schedule, zero out low-importance singular values.\n5. Train with the total rank budget shrinking to the target.",
+    "whenNot": "When simple LoRA already meets the target; tight training-time budgets.",
+    "whenToUse": "Fixed parameter budget across many layers; tasks where some layers matter more."
+   },
+   "createdAt": 1792836738000,
+   "updatedAt": 1792836738000
+  },
+  {
+   "id": "m-increlora",
+   "type": "method",
+   "title": "IncreLoRA",
+   "summary": "The opposite direction to AdaLoRA: starts from small ranks and incrementally adds rank to the modules that matter most during training, with an advance-learning step for new components.",
+   "status": "queued",
+   "family": "PEFT / Reparameterized / LoRA derivatives / Low-rank adjustment",
+   "tags": [
+    "peft",
+    "reparameterized",
+    "lora",
+    "rank"
+   ],
+   "url": "https://arxiv.org/search/?query=IncreLoRA+parameter-efficient+fine-tuning&searchtype=all",
+   "notes": "Described in the review *Parameter-Efficient Fine-Tuning Methods for Pretrained Language Models* (Xu et al., 2023). The link opens an arXiv search for the original paper; replace it with the exact paper once you find it.\n\n> Strengths and weaknesses here are inferred from the mechanism described in the review, not from the original paper. Check them when you read it.",
+   "links": [
+    "mg0jpuf3murvbquccwjm"
+   ],
+   "media": [],
+   "f": {
+    "complexity": "Grows to a target budget",
+    "cons": "- Scheduling and importance hyperparameters\n- Changing shapes complicate implementation",
+    "problem": "Pruning from a large rank wastes compute early in training.",
+    "pros": "- Grows capacity only where needed\n- Competitive at low budgets",
+    "requirements": "Custom implementation",
+    "steps": "1. Start every module at a low rank.\n2. Periodically score module importance.\n3. Increase the rank of the most important modules.\n4. Warm up new rank components with advance learning before they contribute fully.",
+    "whenNot": "When a fixed rank already works.",
+    "whenToUse": "Low budgets where rank allocation matters."
+   },
+   "createdAt": 1792836739000,
+   "updatedAt": 1792836739000
+  },
+  {
+   "id": "m-delta-lora",
+   "type": "method",
+   "title": "Delta-LoRA",
+   "summary": "Also updates the pretrained weights, using the difference between consecutive LoRA products as the update. This adds learning capacity without storing extra optimizer state for W.",
+   "status": "queued",
+   "family": "PEFT / Reparameterized / LoRA derivatives / LoRA-guided weight update",
+   "tags": [
+    "peft",
+    "reparameterized",
+    "lora"
+   ],
+   "url": "https://arxiv.org/search/?query=Delta-LoRA+parameter-efficient+fine-tuning&searchtype=all",
+   "notes": "Described in the review *Parameter-Efficient Fine-Tuning Methods for Pretrained Language Models* (Xu et al., 2023). The link opens an arXiv search for the original paper; replace it with the exact paper once you find it.\n\n> Strengths and weaknesses here are inferred from the mechanism described in the review, not from the original paper. Check them when you read it.",
+   "links": [
+    "mg0jpuf3murvbquccwjm"
+   ],
+   "media": [],
+   "f": {
+    "complexity": "Same trainable params as LoRA",
+    "cons": "- Base weights change, so the model is no longer shareable\n- Extra hyperparameter λ",
+    "problem": "LoRA's low-rank update alone may not be expressive enough.",
+    "pros": "- More capacity than LoRA at similar memory\n- No optimizer state for W",
+    "requirements": "Custom implementation",
+    "steps": "1. Train LoRA matrices $A, B$ as usual.\n2. Each step, compute $\\Delta = A_{t+1}B_{t+1} - A_t B_t$.\n3. Update the pretrained weights: $W \\leftarrow W + \\lambda \\Delta$.\n4. No gradients or optimizer moments are stored for $W$.",
+    "whenNot": "When the frozen base must stay shared across tasks.",
+    "whenToUse": "When LoRA underfits and you can store a modified base model."
+   },
+   "createdAt": 1792836740000,
+   "updatedAt": 1792836740000
+  },
+  {
+   "id": "m-loraprune",
+   "type": "method",
+   "title": "LoRAPrune",
+   "summary": "Performs structured pruning of the pretrained model and LoRA together, using LoRA gradients to estimate importance so no gradients of the large base weights are needed.",
+   "status": "queued",
+   "family": "PEFT / Reparameterized / LoRA derivatives / LoRA-guided weight update",
+   "tags": [
+    "peft",
+    "reparameterized",
+    "lora",
+    "pruning"
+   ],
+   "url": "https://arxiv.org/search/?query=LoRAPrune+parameter-efficient+fine-tuning&searchtype=all",
+   "notes": "Described in the review *Parameter-Efficient Fine-Tuning Methods for Pretrained Language Models* (Xu et al., 2023). The link opens an arXiv search for the original paper; replace it with the exact paper once you find it.\n\n> Strengths and weaknesses here are inferred from the mechanism described in the review, not from the original paper. Check them when you read it.",
+   "links": [
+    "mg0jpuf3murvbquccwjm"
+   ],
+   "media": [],
+   "f": {
+    "complexity": "LoRA params; base model shrinks",
+    "cons": "- Pruning can cost accuracy\n- More complex pipeline",
+    "problem": "Pruning large models usually needs gradients of the full weights, which is memory-heavy.",
+    "pros": "- Produces a compressed model\n- Memory-friendly importance estimation",
+    "requirements": "Custom implementation",
+    "steps": "1. Attach LoRA to the model.\n2. Estimate the importance of structures (heads, channels) from LoRA weights and gradients.\n3. Iteratively prune the least important structures.\n4. Continue fine-tuning LoRA on the pruned model.",
+    "whenNot": "When you need the full model size.",
+    "whenToUse": "You want a smaller, faster model and fine-tuning in one process."
+   },
+   "createdAt": 1792836741000,
+   "updatedAt": 1792836741000
+  },
+  {
+   "id": "m-qlora",
+   "type": "method",
+   "title": "QLoRA",
+   "summary": "Fine-tunes LoRA adapters on top of a base model quantized to 4-bit NormalFloat (NF4). Double quantization and paged optimizers cut memory further, enabling very large models on a single GPU.",
+   "status": "queued",
+   "family": "PEFT / Reparameterized / LoRA derivatives / Quantization",
+   "tags": [
+    "peft",
+    "reparameterized",
+    "lora",
+    "quantization",
+    "memory-efficient"
+   ],
+   "url": "https://arxiv.org/search/?query=QLoRA+parameter-efficient+fine-tuning&searchtype=all",
+   "notes": "Described in the review *Parameter-Efficient Fine-Tuning Methods for Pretrained Language Models* (Xu et al., 2023). The link opens an arXiv search for the original paper; replace it with the exact paper once you find it.",
+   "links": [
+    "mg0jpuf3murvbquccwjm"
+   ],
+   "media": [],
+   "f": {
+    "code": "```python\nimport torch\nfrom transformers import AutoModelForCausalLM, BitsAndBytesConfig\nfrom peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training\n\nbnb = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type=\"nf4\",\n                         bnb_4bit_use_double_quant=True,\n                         bnb_4bit_compute_dtype=torch.bfloat16)\nbase = AutoModelForCausalLM.from_pretrained(name, quantization_config=bnb)\nbase = prepare_model_for_kbit_training(base)\nmodel = get_peft_model(base, LoraConfig(r=16, lora_alpha=32,\n                       target_modules=\"all-linear\", task_type=\"CAUSAL_LM\"))\n```",
+    "complexity": "LoRA params; base stored in 4 bits",
+    "cons": "- Slower than 16-bit LoRA per step\n- Merging adapters into a 4-bit model needs care (see QA-LoRA)",
+    "problem": "Even LoRA keeps the base model in 16-bit, so large models still need a lot of GPU memory.",
+    "pros": "- Cut LLaMA-13B fine-tuning memory by about 77% in the review\n- Accuracy close to 16-bit LoRA\n- Widely supported",
+    "requirements": "bitsandbytes + Hugging Face PEFT",
+    "steps": "1. Quantize the frozen base model to 4-bit **NF4** (optimal for normally distributed weights).\n2. **Double quantization:** quantize the quantization constants too.\n3. Add LoRA adapters in 16-bit (BF16) to linear layers.\n4. Forward: dequantize weights on the fly, $h = \\text{dq}(W_{NF4})x + BAx$.\n5. Use **paged optimizers** to absorb memory spikes.\n6. Backpropagate through the quantized model into the adapters only.",
+    "whenNot": "When maximum speed matters (dequantization adds overhead); tasks sensitive to quantization error.",
+    "whenToUse": "Fine-tuning 7B–70B models on limited GPUs."
+   },
+   "createdAt": 1792836742000,
+   "updatedAt": 1792836742000
+  },
+  {
+   "id": "m-qa-lora",
+   "type": "method",
+   "title": "QA-LoRA",
+   "summary": "Quantization-Aware LoRA: uses group-wise quantization and group-wise LoRA so that, after merging, the fine-tuned model is still in low-bit form.",
+   "status": "queued",
+   "family": "PEFT / Reparameterized / LoRA derivatives / Quantization",
+   "tags": [
+    "peft",
+    "reparameterized",
+    "lora",
+    "quantization"
+   ],
+   "url": "https://arxiv.org/search/?query=QA-LoRA+parameter-efficient+fine-tuning&searchtype=all",
+   "notes": "Described in the review *Parameter-Efficient Fine-Tuning Methods for Pretrained Language Models* (Xu et al., 2023). The link opens an arXiv search for the original paper; replace it with the exact paper once you find it.",
+   "links": [
+    "mg0jpuf3murvbquccwjm"
+   ],
+   "media": [],
+   "f": {
+    "complexity": "Similar to LoRA",
+    "cons": "- Group constraint reduces adapter flexibility\n- More complex setup",
+    "problem": "Merging QLoRA adapters back into the base produces a 16-bit model; re-quantizing it loses accuracy.",
+    "pros": "- Merged model stays quantized\n- Faster inference than a 16-bit model",
+    "requirements": "Quantization toolkit (e.g. GPTQ) + custom code",
+    "steps": "1. Quantize the base model group-wise (e.g. INT4).\n2. Constrain LoRA so its update is shared within each quantization group.\n3. Train adapters.\n4. Merge the update into the quantization zero-points, keeping the model low-bit.",
+    "whenNot": "When a 16-bit merged model is acceptable.",
+    "whenToUse": "You need a low-bit model for deployment after fine-tuning."
+   },
+   "createdAt": 1792836743000,
+   "updatedAt": 1792836743000
+  },
+  {
+   "id": "m-loftq",
+   "type": "method",
+   "title": "LoftQ",
+   "summary": "LoRA-Fine-Tuning-aware Quantization: initializes the quantized weights and the LoRA matrices jointly, so that quantized weights plus LoRA approximate the original full-precision weights.",
+   "status": "queued",
+   "family": "PEFT / Reparameterized / LoRA derivatives / Quantization",
+   "tags": [
+    "peft",
+    "reparameterized",
+    "lora",
+    "quantization"
+   ],
+   "url": "https://arxiv.org/search/?query=LoftQ+parameter-efficient+fine-tuning&searchtype=all",
+   "notes": "Described in the review *Parameter-Efficient Fine-Tuning Methods for Pretrained Language Models* (Xu et al., 2023). The link opens an arXiv search for the original paper; replace it with the exact paper once you find it.",
+   "links": [
+    "mg0jpuf3murvbquccwjm"
+   ],
+   "media": [],
+   "f": {
+    "code": "```python\nfrom peft import LoftQConfig, LoraConfig, get_peft_model\n\nloftq = LoftQConfig(loftq_bits=4, loftq_iter=1)\ncfg = LoraConfig(init_lora_weights=\"loftq\", loftq_config=loftq,\n                 r=16, lora_alpha=16, target_modules=\"all-linear\")\nmodel = get_peft_model(base_model, cfg)\n```",
+    "complexity": "Same as QLoRA",
+    "cons": "- Extra initialization step\n- Gains are smaller at 4-bit",
+    "problem": "QLoRA starts LoRA at zero, leaving the quantization error uncorrected, which hurts at 2–3 bits.",
+    "pros": "- Much better than QLoRA at low bit-widths\n- Same training cost as QLoRA after initialization",
+    "requirements": "Hugging Face PEFT (LoftQConfig)",
+    "steps": "1. Initialize residual $R = W$.\n2. Repeat for T steps: $Q = \\text{quant}(W - BA)$; then $BA = \\text{SVD}_r(W - Q)$.\n3. Use $Q$ as the frozen quantized base and $A, B$ as the LoRA initialization.\n4. Fine-tune LoRA as in QLoRA.",
+    "whenNot": "16-bit LoRA settings.",
+    "whenToUse": "Aggressive quantization (2–4 bits) where QLoRA loses accuracy."
+   },
+   "createdAt": 1792836744000,
+   "updatedAt": 1792836744000
+  },
+  {
+   "id": "m-kernel-wise-adapter",
+   "type": "method",
+   "title": "Kernel-wise Adapter",
+   "summary": "Views attention heads as kernel estimators and assigns separate LoRA-style parameters to each head. Variants adapt queries and values (qv) or queries, values and outputs (qvo).",
+   "status": "queued",
+   "family": "PEFT / Reparameterized / LoRA derivatives / Improvements",
+   "tags": [
+    "peft",
+    "reparameterized",
+    "lora",
+    "attention"
+   ],
+   "url": "https://arxiv.org/search/?query=Kernel-wise+Adapter+parameter-efficient+fine-tuning&searchtype=all",
+   "notes": "Described in the review *Parameter-Efficient Fine-Tuning Methods for Pretrained Language Models* (Xu et al., 2023). The link opens an arXiv search for the original paper; replace it with the exact paper once you find it.\n\n> Strengths and weaknesses here are inferred from the mechanism described in the review, not from the original paper. Check them when you read it.",
+   "links": [
+    "mg0jpuf3murvbquccwjm"
+   ],
+   "media": [],
+   "f": {
+    "complexity": "Per-head low-rank params",
+    "cons": "- More bookkeeping than LoRA\n- Limited tooling",
+    "problem": "LoRA treats a projection as one matrix and ignores the head structure of attention.",
+    "pros": "- Head-aware adaptation\n- Theoretical motivation",
+    "requirements": "Custom implementation",
+    "steps": "1. Split attention projections by head.\n2. Give each head its own low-rank update, motivated by kernel regression.\n3. Choose the qv or qvo variant.\n4. Train only the per-head updates.",
+    "whenNot": "When standard LoRA tooling is preferred.",
+    "whenToUse": "Attention-focused adaptation experiments."
+   },
+   "createdAt": 1792836745000,
+   "updatedAt": 1792836745000
+  },
+  {
+   "id": "m-laplace-lora",
+   "type": "method",
+   "title": "Laplace-LoRA",
+   "summary": "Applies a Laplace approximation to the posterior over LoRA parameters, giving better-calibrated predictions from fine-tuned LLMs.",
+   "status": "queued",
+   "family": "PEFT / Reparameterized / LoRA derivatives / Improvements",
+   "tags": [
+    "peft",
+    "reparameterized",
+    "lora",
+    "uncertainty"
+   ],
+   "url": "https://arxiv.org/search/?query=Laplace-LoRA+parameter-efficient+fine-tuning&searchtype=all",
+   "notes": "Described in the review *Parameter-Efficient Fine-Tuning Methods for Pretrained Language Models* (Xu et al., 2023). The link opens an arXiv search for the original paper; replace it with the exact paper once you find it.\n\n> Strengths and weaknesses here are inferred from the mechanism described in the review, not from the original paper. Check them when you read it.",
+   "links": [
+    "mg0jpuf3murvbquccwjm"
+   ],
+   "media": [],
+   "f": {
+    "complexity": "LoRA params + curvature factors",
+    "cons": "- Extra post-hoc compute\n- More complex inference",
+    "problem": "Fine-tuned LLMs are often overconfident, especially on small datasets.",
+    "pros": "- Much better calibration\n- Applied after training, no change to the LoRA recipe",
+    "requirements": "Custom implementation",
+    "steps": "1. Fine-tune LoRA as usual (MAP estimate).\n2. Estimate the curvature (e.g. Kronecker-factored Hessian) of the loss over LoRA parameters.\n3. Form a Gaussian posterior around the MAP.\n4. Predict by integrating over the posterior (or a linearized approximation).",
+    "whenNot": "When only accuracy matters and compute is limited.",
+    "whenToUse": "When calibrated confidence matters (medical, risk-sensitive tasks)."
+   },
+   "createdAt": 1792836746000,
+   "updatedAt": 1792836746000
+  },
+  {
+   "id": "m-lora-fa",
+   "type": "method",
+   "title": "LoRA-FA",
+   "summary": "Freezes LoRA's down-projection A after random initialization and trains only the up-projection B. This removes the need to store full input activations, reducing activation memory.",
+   "status": "queued",
+   "family": "PEFT / Reparameterized / LoRA derivatives / Improvements",
+   "tags": [
+    "peft",
+    "reparameterized",
+    "lora",
+    "memory-efficient"
+   ],
+   "url": "https://arxiv.org/search/?query=LoRA-FA+parameter-efficient+fine-tuning&searchtype=all",
+   "notes": "Described in the review *Parameter-Efficient Fine-Tuning Methods for Pretrained Language Models* (Xu et al., 2023). The link opens an arXiv search for the original paper; replace it with the exact paper once you find it.",
+   "links": [
+    "mg0jpuf3murvbquccwjm"
+   ],
+   "media": [],
+   "f": {
+    "complexity": "r · d params per matrix (B only)",
+    "cons": "- Fixed random A can limit expressiveness\n- Small accuracy loss in some tasks",
+    "problem": "LoRA still stores large input activations to compute the gradient of A.",
+    "pros": "- Lower activation memory than LoRA\n- Half the trainable parameters",
+    "requirements": "Custom implementation",
+    "steps": "1. Freeze $W_0$ and initialize $A$ randomly; freeze $A$.\n2. Initialize $B = 0$ and train only $B$.\n3. Store only the low-dimensional activation $Ax$ for backprop.",
+    "whenNot": "When LoRA's full flexibility is needed for accuracy.",
+    "whenToUse": "Activation memory is the bottleneck (long sequences, large batches)."
+   },
+   "createdAt": 1792836747000,
+   "updatedAt": 1792836747000
+  },
+  {
+   "id": "m-lorahub",
+   "type": "method",
+   "title": "LoRAHub",
+   "summary": "Composes LoRA modules trained on different tasks for a new task, using a gradient-free search (e.g. CMA-ES) over the combination weights with a few examples.",
+   "status": "queued",
+   "family": "PEFT / Reparameterized / LoRA derivatives / Multi-task",
+   "tags": [
+    "peft",
+    "reparameterized",
+    "lora",
+    "multi-task",
+    "merging"
+   ],
+   "url": "https://arxiv.org/search/?query=LoRAHub+parameter-efficient+fine-tuning&searchtype=all",
+   "notes": "Described in the review *Parameter-Efficient Fine-Tuning Methods for Pretrained Language Models* (Xu et al., 2023). The link opens an arXiv search for the original paper; replace it with the exact paper once you find it.",
+   "links": [
+    "mg0jpuf3murvbquccwjm"
+   ],
+   "media": [],
+   "f": {
+    "complexity": "One weight per module",
+    "cons": "- Depends on the quality of the LoRA library\n- Search cost grows with the number of modules",
+    "problem": "Reuse existing LoRA modules for unseen tasks without training.",
+    "pros": "- No gradients needed\n- Same inference cost as one LoRA",
+    "requirements": "A library of LoRA modules",
+    "steps": "1. Collect LoRA modules trained on upstream tasks.\n2. Form a merged module $\\sum_i w_i B_i A_i$.\n3. Search for weights $w$ with a gradient-free optimizer on a few target examples.\n4. Use the merged module for inference.",
+    "whenNot": "When labeled target data is plentiful (train a dedicated LoRA).",
+    "whenToUse": "Few-shot generalization with a library of LoRA modules."
+   },
+   "createdAt": 1792836748000,
+   "updatedAt": 1792836748000
+  },
+  {
+   "id": "m-moelora",
+   "type": "method",
+   "title": "MOELoRA",
+   "summary": "Treats several LoRA modules as experts and combines them with a task-motivated gate, so tasks share some experts and specialize others.",
+   "status": "queued",
+   "family": "PEFT / Reparameterized / LoRA derivatives / Multi-task",
+   "tags": [
+    "peft",
+    "reparameterized",
+    "lora",
+    "multi-task",
+    "mixture-of-experts"
+   ],
+   "url": "https://arxiv.org/search/?query=MOELoRA+parameter-efficient+fine-tuning&searchtype=all",
+   "notes": "Described in the review *Parameter-Efficient Fine-Tuning Methods for Pretrained Language Models* (Xu et al., 2023). The link opens an arXiv search for the original paper; replace it with the exact paper once you find it.\n\n> Strengths and weaknesses here are inferred from the mechanism described in the review, not from the original paper. Check them when you read it.",
+   "links": [
+    "mg0jpuf3murvbquccwjm"
+   ],
+   "media": [],
+   "f": {
+    "complexity": "Experts × LoRA params + gate",
+    "cons": "- More hyperparameters (number of experts, gate)\n- Multi-task data needed",
+    "problem": "One LoRA for many tasks causes interference; one LoRA per task loses sharing.",
+    "pros": "- Balances sharing and specialization\n- Per-task merged weights can be precomputed",
+    "requirements": "Custom implementation",
+    "steps": "1. Create several small LoRA experts per layer.\n2. A gate, conditioned on the task, produces expert weights.\n3. The update is the weighted sum of expert updates.\n4. Train experts and gate jointly on multi-task data.",
+    "whenNot": "A single task.",
+    "whenToUse": "Multi-task fine-tuning (e.g. medical applications) with shared structure."
+   },
+   "createdAt": 1792836749000,
+   "updatedAt": 1792836749000
+  },
+  {
+   "id": "m-l-lora",
+   "type": "method",
+   "title": "L-LoRA (Linearized LoRA)",
+   "summary": "Fine-tunes LoRA in a linearized regime (first-order Taylor expansion around the pretrained model), which makes separately trained modules merge better for multi-task use.",
+   "status": "queued",
+   "family": "PEFT / Reparameterized / LoRA derivatives / Multi-task",
+   "tags": [
+    "peft",
+    "reparameterized",
+    "lora",
+    "merging"
+   ],
+   "url": "https://arxiv.org/search/?query=L-LoRA+parameter-efficient+fine-tuning&searchtype=all",
+   "notes": "Described in the review *Parameter-Efficient Fine-Tuning Methods for Pretrained Language Models* (Xu et al., 2023). The link opens an arXiv search for the original paper; replace it with the exact paper once you find it.\n\n> Strengths and weaknesses here are inferred from the mechanism described in the review, not from the original paper. Check them when you read it.",
+   "links": [
+    "mg0jpuf3murvbquccwjm"
+   ],
+   "media": [],
+   "f": {
+    "complexity": "Same as LoRA",
+    "cons": "- Linearization can reduce single-task accuracy\n- Extra compute for Jacobian-vector products",
+    "problem": "Merging independently trained LoRA modules by arithmetic often degrades performance.",
+    "pros": "- Better weight disentanglement\n- More reliable task arithmetic",
+    "requirements": "Custom implementation",
+    "steps": "1. Linearize the model around $\\theta_0$: $f(x; \\theta) \\approx f(x; \\theta_0) + \\nabla_\\theta f \\cdot (\\theta - \\theta_0)$.\n2. Train LoRA parameters within this linear model.\n3. Merge task modules by weight arithmetic.",
+    "whenNot": "Single-task use where standard LoRA is stronger.",
+    "whenToUse": "Building merged multi-task models from per-task modules."
+   },
+   "createdAt": 1792836750000,
+   "updatedAt": 1792836750000
+  },
+  {
+   "id": "m-mam-adapter",
+   "type": "method",
+   "title": "MAM Adapter",
+   "summary": "Mix-And-Match adapter from a unified view of PEFT: combines a parallel adapter on the FFN with prefix-tuning on attention.",
+   "status": "queued",
+   "family": "PEFT / Hybrid / Manual combination",
+   "tags": [
+    "peft",
+    "hybrid",
+    "adapter",
+    "soft-prompt"
+   ],
+   "url": "https://arxiv.org/search/?query=MAM+Adapter+parameter-efficient+fine-tuning&searchtype=all",
+   "notes": "Described in the review *Parameter-Efficient Fine-Tuning Methods for Pretrained Language Models* (Xu et al., 2023). The link opens an arXiv search for the original paper; replace it with the exact paper once you find it.",
+   "links": [
+    "mg0jpuf3murvbquccwjm"
+   ],
+   "media": [],
+   "f": {
+    "complexity": "Prefix params + parallel adapter params",
+    "cons": "- In the review, peak memory was about 3× full fine-tuning on RoBERTa-large\n- Two methods to tune",
+    "problem": "Show which design choices of adapters, prefix-tuning and LoRA matter, and combine the best ones.",
+    "pros": "- Strong results from a principled analysis\n- Uses each method where it works best",
+    "requirements": "Custom implementation",
+    "steps": "1. Freeze the model.\n2. Add prefix-tuning (small number of prefix vectors) to attention.\n3. Add a scaled parallel adapter to the FFN sublayer, where most capacity goes.\n4. Train both components.",
+    "whenNot": "When inference latency or memory is critical.",
+    "whenToUse": "Strong accuracy on generation and NLU with a moderate budget."
+   },
+   "createdAt": 1792836751000,
+   "updatedAt": 1792836751000
+  },
+  {
+   "id": "m-u-s-mam",
+   "type": "method",
+   "title": "U-MAM / S-MAM",
+   "summary": "Applies NAS-based pruning to the MAM Adapter to keep only the useful parameters: unstructured (U-MAM) or structured (S-MAM).",
+   "status": "queued",
+   "family": "PEFT / Hybrid / Manual combination",
+   "tags": [
+    "peft",
+    "hybrid",
+    "nas"
+   ],
+   "url": "https://arxiv.org/search/?query=U-MAM+%2F+S-MAM+parameter-efficient+fine-tuning&searchtype=all",
+   "notes": "Described in the review *Parameter-Efficient Fine-Tuning Methods for Pretrained Language Models* (Xu et al., 2023). The link opens an arXiv search for the original paper; replace it with the exact paper once you find it.\n\n> Strengths and weaknesses here are inferred from the mechanism described in the review, not from the original paper. Check them when you read it.",
+   "links": [
+    "mg0jpuf3murvbquccwjm"
+   ],
+   "media": [],
+   "f": {
+    "complexity": "Subset of MAM params",
+    "cons": "- Search and pruning cost\n- Same latency issues as MAM",
+    "problem": "MAM Adapter's budget may include many unnecessary parameters.",
+    "pros": "- Fewer parameters than MAM\n- Structured version is hardware-friendly",
+    "requirements": "Custom implementation",
+    "steps": "1. Train or initialize a MAM Adapter.\n2. Score parameters by importance.\n3. **U-MAM:** prune individual weights. **S-MAM:** prune whole rows or modules.\n4. Fine-tune the pruned configuration.",
+    "whenNot": "When the base MAM is already within budget.",
+    "whenToUse": "Shrinking a MAM-style setup."
+   },
+   "createdAt": 1792836752000,
+   "updatedAt": 1792836752000
+  },
+  {
+   "id": "m-compacter",
+   "type": "method",
+   "title": "Compacter / Compacter++",
+   "summary": "An adapter whose projection matrices are built from parameterized hypercomplex multiplication (PHM) layers: sums of Kronecker products of shared slow weights and low-rank fast weights. Compacter++ keeps only the adapter after the FFN.",
+   "status": "queued",
+   "family": "PEFT / Hybrid / Manual combination",
+   "tags": [
+    "peft",
+    "hybrid",
+    "adapter",
+    "low-rank"
+   ],
+   "url": "https://arxiv.org/search/?query=Compacter+%2F+Compacter%2B%2B+parameter-efficient+fine-tuning&searchtype=all",
+   "notes": "Described in the review *Parameter-Efficient Fine-Tuning Methods for Pretrained Language Models* (Xu et al., 2023). The link opens an arXiv search for the original paper; replace it with the exact paper once you find it.",
+   "links": [
+    "mg0jpuf3murvbquccwjm"
+   ],
+   "media": [],
+   "f": {
+    "complexity": "Shared A_i + low-rank B_i per layer",
+    "cons": "- More complex math and implementation\n- Adds inference latency like adapters",
+    "problem": "Standard adapters still have many parameters per layer.",
+    "pros": "- About 0.05–0.1% params with adapter-level accuracy\n- Compacter++ is even lighter",
+    "requirements": "Custom implementation or adapter libraries",
+    "steps": "1. Build each adapter weight as $W = \\sum_{i=1}^{n} A_i \\otimes B_i$.\n2. Share $A_i$ (slow weights) across all layers.\n3. Factor $B_i = s_i t_i^{\\top}$ as low-rank fast weights per layer.\n4. **Compacter++:** remove the adapter after attention, keep the one after the FFN.\n5. Train adapters only.",
+    "whenNot": "When inference latency matters (still an adapter).",
+    "whenToUse": "Very low budgets with adapter-like behaviour."
+   },
+   "createdAt": 1792836753000,
+   "updatedAt": 1792836753000
+  },
+  {
+   "id": "m-unipelt",
+   "type": "method",
+   "title": "UniPELT",
+   "summary": "Unifies adapters, prefix-tuning and LoRA as submodules and learns gates that decide how much each one contributes, per layer and per input.",
+   "status": "queued",
+   "family": "PEFT / Hybrid / Manual combination",
+   "tags": [
+    "peft",
+    "hybrid",
+    "adapter",
+    "soft-prompt",
+    "lora"
+   ],
+   "url": "https://arxiv.org/search/?query=UniPELT+parameter-efficient+fine-tuning&searchtype=all",
+   "notes": "Described in the review *Parameter-Efficient Fine-Tuning Methods for Pretrained Language Models* (Xu et al., 2023). The link opens an arXiv search for the original paper; replace it with the exact paper once you find it.",
+   "links": [
+    "mg0jpuf3murvbquccwjm"
+   ],
+   "media": [],
+   "f": {
+    "complexity": "Sum of the three methods + gates",
+    "cons": "- More parameters and compute than any single method\n- Slower training",
+    "problem": "No single PEFT method wins on every task, and choosing one is trial and error.",
+    "pros": "- Robust across tasks\n- Often better than the best single method in low-resource settings",
+    "requirements": "Custom implementation",
+    "steps": "1. Add a sequential adapter, prefix-tuning and LoRA to each layer.\n2. For each submodule, add a gate $\\mathcal{G} = \\sigma(W_g h)$ computed from the hidden state.\n3. Scale each submodule's contribution by its gate.\n4. Train all submodules and gates together.",
+    "whenNot": "Strict parameter or latency budgets (all three modules run).",
+    "whenToUse": "When you don't know which PEFT method suits the task; low-resource settings."
+   },
+   "createdAt": 1792836754000,
+   "updatedAt": 1792836754000
+  },
+  {
+   "id": "m-autopeft",
+   "type": "method",
+   "title": "AutoPEFT",
+   "summary": "Searches automatically over PEFT configurations (serial adapters, parallel adapters, prefix-tuning, and where to place them) with multi-objective Bayesian optimization.",
+   "status": "queued",
+   "family": "PEFT / Hybrid / Automatic combination",
+   "tags": [
+    "peft",
+    "hybrid",
+    "nas",
+    "automl"
+   ],
+   "url": "https://arxiv.org/search/?query=AutoPEFT+parameter-efficient+fine-tuning&searchtype=all",
+   "notes": "Described in the review *Parameter-Efficient Fine-Tuning Methods for Pretrained Language Models* (Xu et al., 2023). The link opens an arXiv search for the original paper; replace it with the exact paper once you find it.\n\n> Strengths and weaknesses here are inferred from the mechanism described in the review, not from the original paper. Check them when you read it.",
+   "links": [
+    "mg0jpuf3murvbquccwjm"
+   ],
+   "media": [],
+   "f": {
+    "complexity": "Depends on the found configuration",
+    "cons": "- Search is expensive\n- Configurations may not transfer across tasks",
+    "problem": "Manually combining PEFT methods and placements is slow and task-specific.",
+    "pros": "- Finds strong configurations automatically\n- Gives a full accuracy–size Pareto front",
+    "requirements": "Search compute",
+    "steps": "1. Define a search space: which layers get serial adapters, parallel adapters or prefixes, and their sizes.\n2. Run Bayesian optimization that trades off accuracy against parameter count.\n3. Pick a configuration from the Pareto front.\n4. Fine-tune with that configuration.",
+    "whenNot": "Limited compute for search.",
+    "whenToUse": "Production tasks where the best accuracy-per-parameter trade-off matters."
+   },
+   "createdAt": 1792836755000,
+   "updatedAt": 1792836755000
+  },
+  {
+   "id": "m-s3delta-m",
+   "type": "method",
+   "title": "S³Delta-M",
+   "summary": "Searches for a sparse structure that mixes LoRA, Compacter, BitFit and LNFit (layer norm tuning), using differentiable structure search with explicit sparsity control.",
+   "status": "queued",
+   "family": "PEFT / Hybrid / Automatic combination",
+   "tags": [
+    "peft",
+    "hybrid",
+    "nas",
+    "sparse"
+   ],
+   "url": "https://arxiv.org/search/?query=S%C2%B3Delta-M+parameter-efficient+fine-tuning&searchtype=all",
+   "notes": "Described in the review *Parameter-Efficient Fine-Tuning Methods for Pretrained Language Models* (Xu et al., 2023). The link opens an arXiv search for the original paper; replace it with the exact paper once you find it.\n\n> Strengths and weaknesses here are inferred from the mechanism described in the review, not from the original paper. Check them when you read it.",
+   "links": [
+    "mg0jpuf3murvbquccwjm"
+   ],
+   "media": [],
+   "f": {
+    "complexity": "Budget-controlled",
+    "cons": "- Complex implementation\n- Search adds training time",
+    "problem": "Find where to put which delta-tuning module under a strict parameter budget.",
+    "pros": "- Very small, strong configurations\n- Differentiable search is cheaper than black-box search",
+    "requirements": "Custom implementation",
+    "steps": "1. Place candidate modules (LoRA, Compacter, BitFit, LNFit) at many positions.\n2. Learn a relaxed binary gate per candidate.\n3. Optimize task loss with a sparsity constraint on the gates.\n4. Keep the selected modules and fine-tune.",
+    "whenNot": "When a simple method meets the target.",
+    "whenToUse": "Extremely small budgets with good accuracy."
+   },
+   "createdAt": 1792836756000,
+   "updatedAt": 1792836756000
+  },
+  {
+   "id": "m-s4",
+   "type": "method",
+   "title": "S4 (Spindle-pattern design)",
+   "summary": "Partitions layers into groups (in a spindle pattern) and searches which combination of adapter, prefix, BitFit and LoRA each group should use.",
+   "status": "queued",
+   "family": "PEFT / Hybrid / Automatic combination",
+   "tags": [
+    "peft",
+    "hybrid",
+    "nas"
+   ],
+   "url": "https://arxiv.org/search/?query=S4+parameter-efficient+fine-tuning&searchtype=all",
+   "notes": "Described in the review *Parameter-Efficient Fine-Tuning Methods for Pretrained Language Models* (Xu et al., 2023). The link opens an arXiv search for the original paper; replace it with the exact paper once you find it.\n\n> Strengths and weaknesses here are inferred from the mechanism described in the review, not from the original paper. Check them when you read it.",
+   "links": [
+    "mg0jpuf3murvbquccwjm"
+   ],
+   "media": [],
+   "f": {
+    "complexity": "Depends on the design",
+    "cons": "- Search needed for the patterns\n- Many components to implement",
+    "problem": "Different layers benefit from different PEFT methods.",
+    "pros": "- Design patterns transfer across models and tasks\n- Strong results with modest budgets",
+    "requirements": "Custom implementation",
+    "steps": "1. Group layers, with smaller groups at the ends and larger in the middle.\n2. Allocate trainable parameters uniformly across layers.\n3. Search the PEFT methods assigned to each group.\n4. Fine-tune with the chosen design.",
+    "whenNot": "Quick experiments.",
+    "whenToUse": "Designing PEFT for new model families systematically."
+   },
+   "createdAt": 1792836757000,
+   "updatedAt": 1792836757000
+  },
+  {
+   "id": "m-adamix",
+   "type": "method",
+   "title": "AdaMix",
+   "summary": "Uses a mixture of adaptation modules (adapters or LoRA) in each layer with stochastic routing during training, then merges the modules by averaging weights so inference costs the same as one module.",
+   "status": "queued",
+   "family": "PEFT / Unified",
+   "tags": [
+    "peft",
+    "unified",
+    "mixture-of-experts",
+    "adapter",
+    "lora"
+   ],
+   "url": "https://arxiv.org/search/?query=AdaMix+parameter-efficient+fine-tuning&searchtype=all",
+   "notes": "Described in the review *Parameter-Efficient Fine-Tuning Methods for Pretrained Language Models* (Xu et al., 2023). The link opens an arXiv search for the original paper; replace it with the exact paper once you find it.",
+   "links": [
+    "mg0jpuf3murvbquccwjm"
+   ],
+   "media": [],
+   "f": {
+    "complexity": "k × module params (training), 1× (inference)",
+    "cons": "- More training memory and time\n- Several copies to store during training",
+    "problem": "Gain the benefits of mixture-of-experts without extra inference cost.",
+    "pros": "- Better accuracy than a single module\n- No extra inference cost after merging",
+    "requirements": "Custom implementation",
+    "steps": "1. Put several copies of an adaptation module in each layer.\n2. During training, route each step to a random module (no learned router).\n3. Add a consistency regularizer between routes.\n4. At inference, average the module weights into one.",
+    "whenNot": "When training memory is tight (several modules).",
+    "whenToUse": "Improving adapter or LoRA accuracy at the same inference cost."
+   },
+   "createdAt": 1792836758000,
+   "updatedAt": 1792836758000
+  },
+  {
+   "id": "m-sparseadapter",
+   "type": "method",
+   "title": "SparseAdapter",
+   "summary": "Prunes adapter or LoRA weights at initialization with score-based criteria (SNIP works best), which lets you use larger but sparse modules for the same budget.",
+   "status": "queued",
+   "family": "PEFT / Unified",
+   "tags": [
+    "peft",
+    "unified",
+    "sparse",
+    "pruning",
+    "adapter"
+   ],
+   "url": "https://arxiv.org/search/?query=SparseAdapter+parameter-efficient+fine-tuning&searchtype=all",
+   "notes": "Described in the review *Parameter-Efficient Fine-Tuning Methods for Pretrained Language Models* (Xu et al., 2023). The link opens an arXiv search for the original paper; replace it with the exact paper once you find it.\n\n> Strengths and weaknesses here are inferred from the mechanism described in the review, not from the original paper. Check them when you read it.",
+   "links": [
+    "mg0jpuf3murvbquccwjm"
+   ],
+   "media": [],
+   "f": {
+    "complexity": "Target sparsity of the module",
+    "cons": "- Sparse speedups depend on hardware\n- Pruning ratio to tune",
+    "problem": "Larger adapters work better but cost more parameters.",
+    "pros": "- Works with adapters and LoRA\n- Larger sparse modules beat smaller dense ones",
+    "requirements": "Custom implementation",
+    "steps": "1. Initialize large adapters or LoRA modules.\n2. Score each weight at initialization (e.g. SNIP: $|g \\cdot w|$).\n3. Prune to the target sparsity.\n4. Train the remaining weights.",
+    "whenNot": "When sparse operations can't be accelerated in your stack.",
+    "whenToUse": "Getting more capacity from the same parameter budget."
+   },
+   "createdAt": 1792836759000,
+   "updatedAt": 1792836759000
+  },
+  {
+   "id": "m-propetl",
+   "type": "method",
+   "title": "ProPETL",
+   "summary": "Shares one prototype PEFT network (adapter, prefix or LoRA) across all layers and tasks, and learns a binary mask per layer and task that selects a sub-network from it.",
+   "status": "queued",
+   "family": "PEFT / Unified",
+   "tags": [
+    "peft",
+    "unified",
+    "sharing",
+    "masking",
+    "adapter",
+    "lora"
+   ],
+   "url": "https://arxiv.org/search/?query=ProPETL+parameter-efficient+fine-tuning&searchtype=all",
+   "notes": "Described in the review *Parameter-Efficient Fine-Tuning Methods for Pretrained Language Models* (Xu et al., 2023). The link opens an arXiv search for the original paper; replace it with the exact paper once you find it.",
+   "links": [
+    "mg0jpuf3murvbquccwjm"
+   ],
+   "media": [],
+   "f": {
+    "complexity": "One prototype + binary masks",
+    "cons": "- Used more peak memory than full fine-tuning in the review\n- Mask learning adds complexity",
+    "problem": "Even PEFT methods store separate modules for every layer and task.",
+    "pros": "- Best GLUE average in the review (ProPETL with adapters)\n- Very small storage",
+    "requirements": "Custom implementation",
+    "steps": "1. Create one prototype module shared by all layers.\n2. Learn a binary mask per layer (and per task) over the prototype's weights.\n3. Each layer uses the prototype masked by its own mask.\n4. Train the prototype and masks.",
+    "whenNot": "When training memory is limited.",
+    "whenToUse": "Minimal storage across many tasks."
+   },
+   "createdAt": 1792836760000,
+   "updatedAt": 1792836760000
+  },
+  {
+   "id": "fa57y5oton7d8e0vu4bk",
+   "type": "method",
+   "title": "dstack: AI Workload and GPU Resource Management",
+   "summary": "dstack is an open-source tool that helps developers run AI and machine learning workloads on cloud or local machines. It makes it easier to manage computing resources, launch jobs, and work with GPUs.",
+   "status": "done",
+   "family": "Artificial Intelligence / Machine Learning / Infrastructure / dstack",
+   "tags": [
+    "mlops",
+    "llmops",
+    "ai",
+    "machine-learning",
+    "gpu",
+    "cloud-computing",
+    "open-source",
+    "infrastructure"
+   ],
+   "url": "https://dstack.ai/docs/concepts/backends/",
+   "notes": "dstack helps simplify the process of running AI workloads by managing the infrastructure needed to execute them. It is especially useful when working with GPU-intensive applications and cloud computing.\n\nThe main idea is to describe what resources a workload needs and let dstack help manage where and how it runs.\n\nBefore using it in a real project, check the official documentation for supported providers, configuration options, and deployment requirements.\n\n**Useful links**\n\n- Official website: https://dstack.ai/\n- Documentation: https://docs.dstack.ai/\n- GitHub repository: https://github.com/dstackai/dstack\n\n**Images to add later:** dstack architecture diagram; dstack dashboard or CLI; AI workloads running on GPU resources.",
+   "links": [],
+   "media": [],
+   "f": {
+    "code": "```yaml\n# Example: a simple dstack task configuration.\n# Exact fields depend on the dstack version.\ntype: task\nname: hello-world\n\npython: \"3.11\"\n\ncommands:\n  - python -c \"print('Hello from dstack!')\"\n\nresources:\n  cpu: 2\n  memory: 4GB\n```\n\nThis is an illustrative configuration. Check the official documentation for the exact syntax supported by your installed dstack version.",
+    "complexity": "No single Big-O; overhead depends on workload, configuration and environment",
+    "cons": "- Requires some knowledge of cloud computing and infrastructure.\n- Initial setup and configuration can take time.\n- Available resources depend on the configured infrastructure.\n- Cloud GPU usage can be expensive.\n- Advanced configurations may require troubleshooting.",
+    "problem": "Running AI workloads can be difficult because developers need to manage machines, GPUs, cloud resources, and computing environments. dstack helps automate these tasks and makes it easier to run AI workloads across different environments.",
+    "pros": "- Open-source and flexible.\n- Supports AI and machine learning workloads.\n- Helps manage GPU and cloud resources.\n- Reduces manual infrastructure management.\n- Can work with supported cloud providers and local environments.\n- Helps organize and repeat AI experiments.",
+    "requirements": "Python + dstack CLI; a supported cloud provider or local infrastructure; credentials; GPUs and drivers if needed",
+    "steps": "1. Install dstack and configure the required environment.\n2. Connect a supported cloud provider or local computing resources.\n3. Define the AI workload and its requirements.\n4. Specify the required resources, such as CPUs, memory, and GPUs.\n5. Submit the workload to dstack.\n6. Let dstack find suitable resources and run the workload.\n7. Monitor the job and check its results.\n8. Stop the workload and release resources when it is finished.",
+    "whenNot": "- When you only need to run a small script on your computer.\n- When your application does not need special computing resources.\n- When you need a feature that dstack does not support.\n- When your infrastructure requirements are not compatible with dstack.",
+    "whenToUse": "- When running AI or machine learning workloads.\n- When you need access to GPUs for model training or inference.\n- When managing computing resources across different environments.\n- When you want to simplify cloud infrastructure management.\n- When you need a more organized way to run experiments and jobs."
+   },
+   "createdAt": 1793008246966,
+   "updatedAt": 1793010600000
+  },
+  {
+   "id": "m-docling",
+   "type": "method",
+   "title": "Docling: AI Document Conversion",
+   "summary": "Docling is an open-source (MIT) Python toolkit that converts documents (PDF, DOCX, PPTX, XLSX, HTML, EPUB, images, email, LaTeX, audio and more) into a structured `DoclingDocument`, then exports them to Markdown, HTML, JSON and other formats. It understands page layout, reading order, tables, code and formulas, which makes it a common first step in RAG and agent pipelines.",
+   "status": "done",
+   "family": "Artificial Intelligence / Document AI / Docling",
+   "tags": [
+    "document-ai",
+    "pdf-parsing",
+    "ocr",
+    "rag",
+    "llmops",
+    "open-source",
+    "ai"
+   ],
+   "url": "https://github.com/docling-project/docling",
+   "notes": "Started by the AI for knowledge team at IBM Research Zurich; now hosted by the **LF AI & Data Foundation**. About 69k GitHub stars (October 2026).\n\n**Supported inputs (from the README):** PDF, DOCX, PPTX, XLSX, HTML, EPUB, Apple Pages and other iWork files, ODF, images, email (.eml, .msg), LaTeX, plain text and Markdown, XBRL financial reports, audio and video (ASR transcript and keyframes).\n\n**Exports:** Markdown, HTML, WebVTT, DocLang, DocTags and lossless JSON.\n\n**Also:** MCP server for agents, `docling-serve` API server, local and air-gapped execution, chart understanding.\n\n**Useful links**\n\n- GitHub: https://github.com/docling-project/docling\n- Quickstart: https://docling-project.github.io/docling/getting_started/quickstart/\n- PyPI: https://pypi.org/project/docling/\n- Technical report: https://arxiv.org/abs/2408.09869\n- Paper on the toolkit (AAAI 2025): https://arxiv.org/abs/2501.17887",
+   "links": [],
+   "media": [],
+   "f": {
+    "code": "```python\nfrom docling.document_converter import DocumentConverter\n\nsource = \"https://arxiv.org/pdf/2408.09869\"  # file path or URL\nconverter = DocumentConverter()\ndoc = converter.convert(source).document\n\nprint(doc.export_to_markdown())\n```\n\nCommand line:\n\n```bash\ndocling https://arxiv.org/pdf/2206.01062\n\n# Vision-language model pipeline\ndocling --pipeline vlm --vlm-model granite_docling https://arxiv.org/pdf/2206.01062\n```",
+    "complexity": "Roughly linear in the number of pages; per-page cost dominated by layout, table and OCR models",
+    "cons": "- Slower than plain text extractors, especially on CPU.\n- First run downloads model weights.\n- OCR and VLM pipelines add setup and compute cost.\n- Complex layouts (multi-column magazines, unusual tables) can still need manual checking.\n- Individual models have their own licenses, separate from the MIT code license.",
+    "problem": "PDFs and office documents are made for people to read, not for machines. Plain text extraction loses headings, reading order, tables and figures, which hurts search, RAG and LLM fine-tuning data. Docling turns these files into clean, structured output that keeps that structure.",
+    "pros": "- Open-source (MIT), hosted by LF AI & Data, and runs locally, so documents don't leave your machine (works air-gapped).\n- Very wide format support, from PDF and Office to email, LaTeX, audio and video.\n- Strong layout understanding and reading order, including code and formulas.\n- Accurate table structure with TableFormer.\n- One unified document model; lossless JSON export.\n- Integrations with LangChain, LlamaIndex, CrewAI and Haystack, plus an MCP server.\n- Python API, CLI and API server; built-in chunking for RAG.",
+    "requirements": "Python 3.10+; `pip install docling`; macOS, Linux or Windows (x86_64, arm64); model weights downloaded on first use; GPU optional",
+    "steps": "1. Install: `pip install docling` (Python 3.10+).\n2. Create a `DocumentConverter` and pass a file path or URL.\n3. Docling parses the document: for PDFs it runs a **layout model** (trained on DocLayNet) to find headings, paragraphs, lists, figures, tables, code and formulas, and determines reading order.\n4. Tables go through **TableFormer**, which recovers rows, columns and merged cells.\n5. Scanned pages and images are handled with **OCR**; audio and video go through an **ASR** model.\n6. The result is a unified `DoclingDocument` with text, structure, tables, figures and metadata.\n7. Export to Markdown, HTML, JSON, DocTags or WebVTT, or **chunk** it for a vector database.\n8. Optional: use the **VLM pipeline** (e.g. GraniteDocling) for end-to-end conversion with a vision-language model, or connect agents through the **MCP server**.",
+    "whenNot": "- Simple, text-only PDFs where a basic extractor (e.g. pypdf) is enough and faster.\n- Very low-resource environments: layout and table models need RAM, and a GPU helps for large batches.\n- Highly specialized forms where a dedicated, trained extractor works better.\n- Handwriting-heavy documents, where OCR quality drops.",
+    "whenToUse": "- Preparing PDFs, papers or reports for RAG or semantic search.\n- Extracting tables from PDFs with their structure intact.\n- Converting scanned documents with OCR.\n- Building LLM training or evaluation data from documents.\n- Batch-converting mixed formats (PDF, DOCX, PPTX, HTML) into one format.\n- When data must stay local: it runs on your own machine."
+   },
+   "createdAt": 1793015400000,
+   "updatedAt": 1793016300000
+  }
+ ]
+}

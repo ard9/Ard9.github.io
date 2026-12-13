@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://raw.githubusercontent.com; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Research Notebook · Armin Rahimi</title>
+  <meta name="description" content="Papers, methods and datasets I have read and studied, with summaries, steps, strengths and weaknesses.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Vazirmatn:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/app.css">
+  <script src="js/mathjax-config.js"></script>
+  <script src="vendor/marked.min.js" defer></script>
+  <script src="vendor/purify.min.js" defer></script>
+  <script src="vendor/highlight.min.js" defer></script>
+  <script src="vendor/mathjax/tex-svg-full.js" async></script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <div id="appRoot">
+    <header class="bar">
+      <div class="bar-in">
+        <div class="brand">
+          <a class="home" href="../">← ard9.github.io</a>
+          <h1>Research Notebook</h1>
+          <small id="tally">Papers · Methods · Datasets</small>
+        </div>
+        <div class="search">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4" stroke-linecap="round"/></svg>
+          <input id="q" type="search" dir="auto" placeholder="Search titles, summaries, authors, tags, features…" autocomplete="off" aria-label="Search entries">
+        </div>
+        <div class="actions" id="editActions" hidden>
+          <span class="editing" title="Changes are committed to GitHub">Editing</span>
+          <button class="btn primary" type="button" data-act="new">+ New entry</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <aside class="rail" aria-label="Filters">
+        <section><h3>Type</h3><div class="facet" id="typeFacet"></div></section>
+        <section><h3>Status</h3><div class="facet" id="statusFacet"></div></section>
+        <section id="tagSec"><h3>Tags</h3><div class="tagcloud" id="tagFacet"></div></section>
+      </aside>
+      <section aria-label="Entries" style="min-width:0">
+        <div id="notice"></div>
+        <div class="listhead">
+          <span class="count" id="count"></span>
+          <span class="lh-right">
+            <span class="seg" role="group" aria-label="View">
+              <button type="button" data-view="list" aria-pressed="true">List</button>
+              <button type="button" data-view="tree" aria-pressed="false">Tree</button>
+            </span>
+            <select id="sort" aria-label="Sort entries">
+              <option value="new">Newest first</option>
+              <option value="old">Oldest first</option>
+              <option value="title">Title A–Z</option>
+              <option value="year">Publication year</option>
+            </select>
+          </span>
+        </div>
+        <div class="list" id="list"></div>
+      </section>
+    </main>
+    <footer class="foot">
+      <span>Maintained by <a href="../">Armin Rahimi</a></span>
+      <span class="sep">·</span>
+      <a href="data/items.json">Data (JSON)</a>
+      <span class="sep">·</span>
+      <button class="linkbtn" type="button" data-act="settings" id="editLink">Edit</button>
+    </footer>
+  </div>
+
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="sheet" id="sheet" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Entry">
+    <div class="sheet-top" id="sheetTop"></div>
+    <div class="sheet-body" id="sheetBody"></div>
+  </aside>
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>
