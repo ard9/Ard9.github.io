@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-13T11:26:06.324Z",
+ "updatedAt": "2026-12-15T06:56:50.138Z",
  "items": [
   {
    "id": "paper-multisite-ppg-2026",
@@ -2116,23 +2116,23 @@
     "lora"
    ],
    "url": "https://arxiv.org/search/?query=ProPETL+parameter-efficient+fine-tuning&searchtype=all",
-   "notes": "Described in the review *Parameter-Efficient Fine-Tuning Methods for Pretrained Language Models* (Xu et al., 2023). The link opens an arXiv search for the original paper; replace it with the exact paper once you find it.",
+   "notes": "Described in the review *Parameter-Efficient Fine-Tuning Methods for Pretrained Language Models* (Xu et al., 2023). The link opens an arXiv search for the original paper; replace it with the exact paper once you find it.\n\nEdge-Popup: Selects important network connections by learning scores while keeping the original weights fixed, resulting in a sparse neural network.\n\nStraight-Through Gradient Estimator (STE): Enables backpropagation through non-differentiable operations by approximating gradients during the backward pass.",
    "links": [
     "mg0jpuf3murvbquccwjm"
    ],
    "media": [],
    "f": {
-    "complexity": "One prototype + binary masks",
-    "cons": "- Used more peak memory than full fine-tuning in the review\n- Mask learning adds complexity",
     "problem": "Even PEFT methods store separate modules for every layer and task.",
-    "pros": "- Best GLUE average in the review (ProPETL with adapters)\n- Very small storage",
-    "requirements": "Custom implementation",
     "steps": "1. Create one prototype module shared by all layers.\n2. Learn a binary mask per layer (and per task) over the prototype's weights.\n3. Each layer uses the prototype masked by its own mask.\n4. Train the prototype and masks.",
+    "whenToUse": "Minimal storage across many tasks.",
     "whenNot": "When training memory is limited.",
-    "whenToUse": "Minimal storage across many tasks."
+    "pros": "- Best GLUE average in the review (ProPETL with adapters)\n- Very small storage",
+    "cons": "- Used more peak memory than full fine-tuning in the review\n- Mask learning adds complexity",
+    "complexity": "One prototype + binary masks",
+    "requirements": "Custom implementation"
    },
    "createdAt": 1792836760000,
-   "updatedAt": 1797161166324
+   "updatedAt": 1797317805320
   },
   {
    "id": "fa57y5oton7d8e0vu4bk",
