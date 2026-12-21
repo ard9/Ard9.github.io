@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-21T08:16:50Z",
+ "updatedAt": "2026-12-21T08:26:46Z",
  "items": [
   {
    "id": "paper-multisite-ppg-2026",
@@ -2387,6 +2387,76 @@
    "media": [],
    "createdAt": 1797841010920,
    "updatedAt": 1797841010920
+  },
+  {
+   "id": "p-voxcpm-2025",
+   "type": "paper",
+   "title": "VoxCPM: Tokenizer-Free TTS for Context-Aware Speech Generation and True-to-Life Voice Cloning",
+   "summary": "An open-source (Apache 2.0) 0.5B text-to-speech model that skips discrete speech tokens. A semantic-prosody language model plans the speech, a residual acoustic model adds detail, and a local diffusion decoder produces continuous latents, all trained end-to-end. Strong zero-shot voice cloning in Chinese and English.",
+   "family": "Artificial Intelligence / Speech / Text-to-Speech",
+   "tags": [
+    "tts",
+    "speech",
+    "voice-cloning",
+    "zero-shot",
+    "diffusion",
+    "open-source"
+   ],
+   "url": "https://arxiv.org/abs/2509.24650",
+   "notes": "",
+   "links": [
+    "p-voxcpm2-2026"
+   ],
+   "f": {
+    "authors": "Yixuan Zhou, Guoyang Zeng, Xin Liu, Xiang Li, Renjie Yu, Ziyang Wang, Runchuan Ye, Weiyue Sun, Jiancheng Gui, Kehan Li, Zhiyong Wu, Zhiyuan Liu",
+    "year": 2025,
+    "venue": "arXiv preprint",
+    "arxiv": "2509.24650",
+    "code": "https://github.com/OpenBMB/VoxCPM",
+    "problem": "TTS models face a trade-off: discrete speech tokens are stable but lose expressiveness, while continuous representations are richer but accumulate errors. Multi-stage pipelines built on pretrained speech tokenizers also split semantic and acoustic modelling apart.",
+    "approach": "**Hierarchical semantic-acoustic modelling, no speech tokenizer:**\n\n- **AudioVAE:** 16 kHz audio → 25 Hz continuous latents; patches of 2, so the language models run at 12.5 Hz.\n- **LocEnc** (4 layers): compresses each latent patch into an acoustic embedding.\n- **TSLM** (24 layers, initialized from MiniCPM-4-0.5B): text-semantic language model that plans content and prosody.\n- **FSQ bottleneck** (256 dims, 9 levels): a differentiable quantization that forces a stable \"semantic skeleton\".\n- **RALM** (6 layers): residual acoustic language model that adds fine acoustic detail.\n- **LocDiT** (4 layers): local diffusion transformer, trained with flow matching, that generates the next latent patch.\n- **Stop predictor** (3-layer MLP).\n\nTrained end-to-end with a diffusion objective on ~1.8M hours of mostly Chinese and English speech.",
+    "results": "Seed-TTS-eval (WER/CER lower is better, SIM higher is better):\n\n| Model | EN WER | EN SIM | ZH CER | ZH SIM | Hard CER |\n|---|---|---|---|---|---|\n| **VoxCPM (0.5B)** | **1.85** | **72.9** | **0.93** | 77.2 | 8.87 |\n| IndexTTS 2 (1.5B) | 2.23 | 70.6 | 1.03 | 76.5 | 7.12 |\n| CosyVoice2 (0.5B) | 3.09 | 65.9 | 1.38 | 75.7 | 6.83 |\n| CosyVoice3 (0.5B) | 2.02 | 71.8 | 1.16 | **78.0** | **6.08** |\n\n- CV3-eval: ZH CER 3.40, EN WER 4.04; CV3-Hard-EN WER 7.89 (CosyVoice3: 9.04).\n- RTF 0.17 on one RTX 4090.\n- Not best everywhere: CosyVoice3 wins on ZH similarity and the hard Chinese set.",
+    "limitations": "- Chinese and English only.\n- Limited fine-grained control of prosody and emotion.\n- AudioVAE works at 16 kHz, below high-fidelity rates.\n\nModel: https://huggingface.co/openbmb/VoxCPM-0.5B"
+   },
+   "status": "queued",
+   "media": [],
+   "createdAt": 1797841606440,
+   "updatedAt": 1797841606440
+  },
+  {
+   "id": "p-voxcpm2-2026",
+   "type": "paper",
+   "title": "VoxCPM2 Technical Report",
+   "summary": "The 2B successor to VoxCPM: 30 languages plus Chinese dialects, voice design from a text description, style-controllable and continuation voice cloning, and 48 kHz output. Trained on over 2M hours; open weights and fine-tuning code under Apache 2.0.",
+   "family": "Artificial Intelligence / Speech / Text-to-Speech",
+   "tags": [
+    "tts",
+    "speech",
+    "voice-cloning",
+    "multilingual",
+    "voice-design",
+    "open-source"
+   ],
+   "url": "https://arxiv.org/abs/2606.06928",
+   "notes": "Persian is **not** in VoxCPM2's 30 supported languages. The paper says few-shot fine-tuning could help unseen languages, which is relevant for Persian TTS (e.g. my Audio8-Persian-TTS project).",
+   "links": [
+    "p-voxcpm-2025"
+   ],
+   "f": {
+    "authors": "Yixuan Zhou, Guoyang Zeng, Xin Liu, Xiang Li, Renjie Yu, Jiancheng Gui, Jiaheng Wu, Ziyang Wang, Xudong Shen, Runchuan Ye, Zhisheng Zhang, Jiuyang Zhou, Bingsong Bai, Weiyue Sun, Mengyuan Deng, Qundong Shi, Zhiyong Wu, Zhiyuan Liu",
+    "year": 2026,
+    "venue": "arXiv preprint",
+    "arxiv": "2606.06928",
+    "code": "https://github.com/OpenBMB/VoxCPM",
+    "problem": "VoxCPM handled only Chinese and English at 16 kHz with little style control. VoxCPM2 targets many languages, high-fidelity audio, and controlling the voice with plain-language descriptions.",
+    "approach": "**Changes from VoxCPM:**\n\n- Backbone grows from ~0.6B to **2B** parameters; text model moves from MiniCPM-4-0.5B to **MiniCPM-4-1B**.\n- Patch size 2 → **4**; maximum sequence length 4096 → 8192.\n- **Asymmetric AudioVAE:** encodes at 16 kHz, reconstructs at **48 kHz**.\n- A separate reference-audio input and new conditioning fusion.\n- Trained on **2M+ hours** of multilingual speech.\n\n**Generation modes:**\n\n1. **Voice design:** a natural-language voice description is prepended to the text; no reference audio needed.\n2. **Controllable cloning:** reference clip + style description.\n3. **Continuation cloning:** prompt transcript + prompt audio, which the model continues.",
+    "results": "| Benchmark | Result |\n|---|---|\n| Seed-TTS-eval test-EN | WER 1.84, SIM 75.3 |\n| Seed-TTS-eval test-ZH | CER 0.97, SIM 79.5 |\n| Seed-TTS-eval test-ZH-Hard | CER 8.13, SIM 75.3 |\n| Internal 30-language set | average WER/CER 1.68% |\n| MiniMax-MLS | highest SIM in 22 of 24 languages |\n\n- Speed: RTF 0.30 in PyTorch on an RTX 4090 (~8 GB VRAM), **0.13** with Nano-vLLM; streams patch by patch.",
+    "limitations": "- Weaker on low-resource languages (data imbalance); Arabic and Hindi lag on MiniMax-MLS.\n- Abstract style instructions are harder to follow.\n- Singing is preliminary.\n- Persian is not supported out of the box.\n\nModel: https://huggingface.co/openbmb/VoxCPM2 · Demo: https://huggingface.co/spaces/openbmb/VoxCPM-Demo"
+   },
+   "status": "queued",
+   "media": [],
+   "createdAt": 1797841606441,
+   "updatedAt": 1797841606441
   }
  ]
 }
