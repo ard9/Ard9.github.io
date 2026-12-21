@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-15T06:56:50.138Z",
+ "updatedAt": "2026-12-21T08:16:50Z",
  "items": [
   {
    "id": "paper-multisite-ppg-2026",
@@ -2202,6 +2202,191 @@
    },
    "createdAt": 1793015400000,
    "updatedAt": 1793016300000
+  },
+  {
+   "id": "p-pocketllm-2024",
+   "type": "paper",
+   "title": "PocketLLM: Enabling On-Device Fine-Tuning for Personalized LLMs",
+   "summary": "Fine-tunes LLMs directly on a phone with derivative-free (zeroth-order) optimization, which avoids storing gradients and optimizer states. RoBERTa-large and OPT-1.3B were fine-tuned on an OPPO Reno 6 using about 4 GB and 6.5 GB of memory.",
+   "family": "Artificial Intelligence / On-Device LLM Training",
+   "tags": [
+    "on-device",
+    "fine-tuning",
+    "personalization",
+    "zeroth-order",
+    "mezo",
+    "mobile",
+    "privacy"
+   ],
+   "url": "https://arxiv.org/abs/2407.01031",
+   "notes": "In my reading queue because it is close to my idea: personalizing an LLM by training it on the user's own device or data.\n\nThis is the baseline the later papers compare against: memory fits, but zeroth-order training is very slow.",
+   "links": [
+    "p-mebp-2025",
+    "p-folora-2026"
+   ],
+   "f": {
+    "authors": "Dan Peng, Zhihui Fu, Jun Wang",
+    "year": 2024,
+    "venue": "PrivateNLP Workshop @ ACL 2024",
+    "arxiv": "2407.01031",
+    "problem": "Phones hold private data that could personalize an LLM, but standard fine-tuning (backpropagation + Adam) needs far more memory than a phone can give.",
+    "approach": "- Use **derivative-free (zeroth-order) optimization**, specifically **MeZO**: estimate gradients from two forward passes with random perturbations, so no activations, gradients or optimizer states are stored.\n- Run training on an **OPPO Reno 6 (12 GB RAM)** inside **Termux** (a Linux environment on Android), not as a native app.\n- Compare MeZO with Adam on RoBERTa-large (SST-2) and OPT-1.3B (SuperGLUE tasks).",
+    "results": "| Model | Optimizer | Batch | Memory | Time / step |\n|---|---|---|---|---|\n| RoBERTa-large | MeZO | 8 | 4.6–4.8 GB | 83–97 s |\n| RoBERTa-large | Adam | 8 | 6.5–6.7 GB | 74–85 s |\n| RoBERTa-large | MeZO | 64 | 4.0–4.5 GB | 121–123 s |\n| RoBERTa-large | Adam | 64 | out of memory | — |\n| OPT-1.3B | MeZO | — | ~6.5 GB | ~1800 s (vs ~2 s on an RTX 3090) |\n\n- MeZO's loss decreases steadily but more slowly than Adam's.",
+    "limitations": "- 4–6.5 GB is still far above a typical app budget (~1 GB).\n- Zeroth-order methods need many more steps to converge.\n- Does not use the phone's GPU or NPU.\n- Termux is a test setup and may not reflect real app performance."
+   },
+   "status": "queued",
+   "media": [],
+   "createdAt": 1797841010916,
+   "updatedAt": 1797841010916
+  },
+  {
+   "id": "p-mebp-2025",
+   "type": "paper",
+   "title": "Memory-Efficient Backpropagation for Fine-Tuning LLMs on Resource-Constrained Mobile Devices",
+   "summary": "Apple's MeBP makes first-order (backpropagation) LoRA fine-tuning fit on an iPhone 15 Pro Max: models from 0.5B to 4B parameters train in roughly 0.3–1 GB of memory, and converge far faster than zeroth-order methods like MeZO.",
+   "family": "Artificial Intelligence / On-Device LLM Training",
+   "tags": [
+    "on-device",
+    "fine-tuning",
+    "lora",
+    "backpropagation",
+    "memory-efficient",
+    "mobile",
+    "apple"
+   ],
+   "url": "https://arxiv.org/abs/2510.03425",
+   "notes": "In my reading queue because it is close to my idea: personalizing an LLM by training it on the user's own device or data.\n\nKey takeaway: per step MeBP is slower than MeZO, but it needs ~100 steps where MeZO still lags after 100,000, so total time is much lower.",
+   "links": [
+    "p-pocketllm-2024",
+    "p-folora-2026",
+    "m-lora",
+    "m-qlora"
+   ],
+   "f": {
+    "authors": "Congzheng Song, Xinyu Tang",
+    "year": 2025,
+    "venue": "EMNLP 2025 (Industry Track)",
+    "arxiv": "2510.03425",
+    "code": "https://github.com/apple/ml-mebp",
+    "problem": "Backpropagation fine-tuning, even with LoRA, needs much more memory than inference, so it is usually considered impossible on phones. Zeroth-order methods (MeZO) fit in memory but converge very slowly.",
+    "approach": "**MeBP** builds on gradient checkpointing and adds:\n\n- **Lazy loading and decompression** of the INT4-compressed base weights, so each layer's weights are in memory only while needed.\n- **Memory-mapped activation checkpoints** instead of keeping them in RAM.\n- Only the **LoRA weights and their gradients** stay resident.\n\nImplemented in Swift on iOS and run on an **iPhone 15 Pro Max (8 GB)**.",
+    "results": "Per gradient step on iPhone 15 Pro Max (MeBP vs MeZO):\n\n| Model | Memory (MB) | Time (s) |\n|---|---|---|\n| Qwen2.5 0.5B | 320 vs 319 | 3.85 vs 2.68 |\n| Qwen2.5 1.5B | 460 vs 452 | 9.09 vs 5.47 |\n| Qwen2.5 3B | 662 vs 554 | 17.96 vs 10.28 |\n| Gemma3 1B | 569 vs 564 | 9.48 vs 4.88 |\n| Gemma3 4B | 1029 vs 962 | 28.58 vs 16.86 |\n\n- Each step is 43–94% slower than MeZO, but first-order training improves within ~100 steps while MeZO still has higher loss after 100,000 steps.\n- Newer zeroth-order variants (KZOO, HiZOO, FZOO) converge faster than MeZO but still trail first-order training.",
+    "limitations": "- Verified only on iPhone 15 Pro Max (A17 Pro or newer).\n- Scales poorly with sequence length; best for short inputs.\n- The final linear and loss layers are a memory bottleneck for language modelling.\n- Accuracy results come from server-side simulation, not on-device runs.\n- The paper says \"under 1 GB\", but Gemma3 4B measured about 1029 MB."
+   },
+   "status": "queued",
+   "media": [],
+   "createdAt": 1797841010917,
+   "updatedAt": 1797841010917
+  },
+  {
+   "id": "p-tlm-2025",
+   "type": "paper",
+   "title": "Test-Time Learning for Large Language Models",
+   "summary": "TLM adapts an LLM at test time using only unlabeled test inputs: it minimizes the input perplexity of high-perplexity samples with LoRA updates, which limits forgetting. Introduces the AdaptEval benchmark and reports at least 20% relative improvement on domain-knowledge adaptation.",
+   "family": "Artificial Intelligence / Test-Time Learning",
+   "tags": [
+    "test-time-learning",
+    "test-time-adaptation",
+    "lora",
+    "self-supervised",
+    "continual-learning",
+    "llm"
+   ],
+   "url": "https://arxiv.org/abs/2505.20633",
+   "notes": "In my reading queue because it is close to my idea: personalizing an LLM by training it on the user's own device or data.\n\nInteresting for personalization because it needs no labels: the user's own inputs are the training signal.",
+   "links": [
+    "p-ttt-fewshot-2025",
+    "m-lora"
+   ],
+   "f": {
+    "authors": "Jinwu Hu, Zitian Zhang, Guohao Chen, Xutao Wen, Chao Shuai, Wei Luo, Bin Xiao, Yuanqing Li, Mingkui Tan",
+    "year": 2025,
+    "venue": "ICML 2025",
+    "arxiv": "2505.20633",
+    "code": "https://github.com/Fhujinwu/TLM",
+    "problem": "LLMs lose accuracy when the test data comes from a new domain or distribution, and labeled data for that domain is usually unavailable.",
+    "approach": "- **Objective:** minimize the **input perplexity** of unlabeled test inputs, as a self-supervised proxy (lower input perplexity ⇒ better predictions).\n- **Sample-efficient learning:** score samples by perplexity and train only on **high-perplexity** ones; very low-perplexity samples can hurt.\n- **LoRA instead of full fine-tuning**, which keeps more general knowledge and reduces catastrophic forgetting.\n- **AdaptEval benchmark:** DomainBench (Geography, Agriculture, Medicine, Finance), InstructionBench (Alpaca-GPT4, Dolly, InstructionWild), ReasoningBench (GSM8K, MetaMath, LogiQA).",
+    "results": "- At least **20%** relative improvement over the original LLMs on domain-knowledge adaptation (paper's claim).\n- Geography, Llama3.2-3B: 0.2395 → 0.2893.\n- Alpaca-GPT4, Llama3-8B: 0.3752 → 0.4274.\n- Online setting: backward passes cut from 5000 to 1514 (−69.7%).\n- Baselines: Tent, EATA, COME. TLM doesn't win everywhere (GSM8K with Qwen2.5-7B: 0.8424 vs COME 0.8556).",
+    "limitations": "- Perplexity is only a proxy for output quality.\n- Gains vary by task; some baselines win on reasoning.\n- Adds training compute at inference time."
+   },
+   "status": "queued",
+   "media": [],
+   "createdAt": 1797841010918,
+   "updatedAt": 1797841010918
+  },
+  {
+   "id": "p-ttt-fewshot-2025",
+   "type": "paper",
+   "title": "The Surprising Effectiveness of Test-Time Training for Few-Shot Learning",
+   "summary": "For each new task, the model briefly trains a LoRA adapter on that task's few examples before answering. On ARC this gives up to 6× higher accuracy than fine-tuned baselines (53% with an 8B model, 61.9% with program synthesis); on BIG-Bench Hard it adds 7.3 points over few-shot prompting.",
+   "family": "Artificial Intelligence / Test-Time Learning",
+   "tags": [
+    "test-time-training",
+    "few-shot",
+    "lora",
+    "arc",
+    "reasoning",
+    "llm"
+   ],
+   "url": "https://arxiv.org/abs/2411.07279",
+   "notes": "In my reading queue because it is close to my idea: personalizing an LLM by training it on the user's own device or data.",
+   "links": [
+    "p-tlm-2025",
+    "m-lora"
+   ],
+   "f": {
+    "authors": "Ekin Akyürek, Mehul Damani, Adam Zweiger, Linlu Qiu, Han Guo, Jyothish Pari, Yoon Kim, Jacob Andreas",
+    "year": 2025,
+    "venue": "ICML 2025",
+    "arxiv": "2411.07279",
+    "code": "https://github.com/ekinakyurek/marc",
+    "problem": "Language models struggle with structurally new tasks, even when a few in-context examples are given.",
+    "approach": "**Test-time training (TTT):** temporarily update parameters during inference with a loss built from the task's in-context examples.\n\n1. **Leave-one-out tasks:** hold out each demonstration in turn as a synthetic test case.\n2. **Augmentations** (ARC): flips, rotations and colour permutations to expand the data.\n3. **Loss** on both demonstration and test outputs.\n4. A **separate LoRA adapter per task** (a shared adapter hurts ARC but helps BBH).\n5. **Augmented inference:** predict under several transformations and combine with hierarchical voting.\n\nModels: Llama 3.2 1B (ablations), Llama 3 8B (ARC), Llama 3.1 8B (BBH).",
+    "results": "- **ARC:** up to 6× over fine-tuned baselines; full public evaluation 18.3% → 47.1%; **53.0%** with an 8B model, **61.9%** ensembled with program synthesis (about average human performance).\n- **BIG-Bench Hard (10-shot):** 50.5% → **57.8%** (+7.3 points).",
+    "limitations": "- Extra compute and latency for every task at inference.\n- The paper discusses optimization bias and possible data leakage.\n- Strongest gains are on ARC-style tasks; the best settings differ between ARC and BBH.\n\nBBH code: https://github.com/adamzweiger/Fewshot-TTT"
+   },
+   "status": "queued",
+   "media": [],
+   "createdAt": 1797841010919,
+   "updatedAt": 1797841010919
+  },
+  {
+   "id": "p-folora-2026",
+   "type": "paper",
+   "title": "First-Order LoRA Training with Phone NPUs",
+   "summary": "Runs first-order LoRA training of 4B-parameter LLMs on Snapdragon phones by sending the heavy frozen-weight matrix products to the Hexagon NPU while the CPU keeps the adapters and optimizer. About 4× faster than an optimized CPU trainer, ~32% of its energy per token, and accuracy within ~1 point of GPU training.",
+   "family": "Artificial Intelligence / On-Device LLM Training",
+   "tags": [
+    "on-device",
+    "fine-tuning",
+    "lora",
+    "npu",
+    "mobile",
+    "snapdragon",
+    "personalization"
+   ],
+   "url": "https://arxiv.org/abs/2610.24816",
+   "notes": "In my reading queue because it is close to my idea: personalizing an LLM by training it on the user's own device or data.\n\nThe most practical of the group: a full nightly personalization update (222 steps) took about 8 hours on the phone, in the background.",
+   "links": [
+    "p-pocketllm-2024",
+    "p-mebp-2025",
+    "m-lora"
+   ],
+   "f": {
+    "authors": "Xu Zheng, Wei Cheng, Zhuomin Chen, Dongkuan Xu, Mo Sha, Jingchao Ni, Dongsheng Luo",
+    "year": 2026,
+    "venue": "arXiv preprint",
+    "arxiv": "2610.24816",
+    "code": "https://github.com/flyingdoog/FoLoRa",
+    "problem": "Phone NPUs are fast and energy-efficient but built for inference, so on-device fine-tuning has run on the CPU or GPU, or fallen back to slow zeroth-order methods.",
+    "approach": "- The **NPU computes the three products that use the frozen base weights**: forward, activation recomputation and input gradient. The **CPU** keeps the training graph, LoRA adapters and optimizer.\n- A resident NPU service talks to the CPU trainer over a local socket and shared memory, exposing one projection-level operation with a direction flag.\n- Backward reuses the resident weight tiles; for Q8 weights the matrix engine's operand roles are swapped, so no transposed copy is needed.\n- **Mixed precision per projection type:** recurrent (GDN) projections stay FP16, the rest use Q8, with per-row scaling to stay in FP16 range.\n- Training commits at optimizer-step boundaries, so it can **pause for heat or user activity and resume**.\n\nDevices: OnePlus 13T (Snapdragon 8 Elite, Hexagon V79) and OnePlus 15 (Snapdragon 8 Elite Gen 5, Hexagon V81), 16 GB each.",
+    "results": "- **Speed:** 62.4 s vs 251.4 s per step against an optimized CPU trainer (~4×); 12.8–18.7× the useful-token throughput of phone-GPU training (QVAC Fabric).\n- **Nightly update** (Qwen3.5-4B, 222 steps): 7.8–8.1 active hours.\n- **Memory:** 4.74 GB of weights in the NPU service (vs 7.14 GB all-FP16); trainer peak 4.25–4.56 GB.\n- **Energy:** ~0.23 J/token above idle, about 32% of the CPU trainer.\n- **Accuracy (LaMP-2):** 57.5–61.1% for phone-trained adapters, within ~1 point of GPU training; base models 31.8–36.9%; MeZO at most 37.9%.",
+    "limitations": "- Tested on two Snapdragon phones and a few models (0.8B–4B).\n- Q4 weights ruined gradient quality; the precision policy is essential.\n- Throughput roughly halves without cooling (thermal limits).\n- Needs a custom NPU service and a modified llama.cpp Hexagon backend.\n- The code link comes from GitHub search; the paper itself doesn't cite a repository."
+   },
+   "status": "queued",
+   "media": [],
+   "createdAt": 1797841010920,
+   "updatedAt": 1797841010920
   }
  ]
 }
