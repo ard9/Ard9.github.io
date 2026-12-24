@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-21T08:26:46Z",
+ "updatedAt": 1798103018937,
  "items": [
   {
    "id": "paper-multisite-ppg-2026",
@@ -2457,6 +2457,40 @@
    "media": [],
    "createdAt": 1797841606441,
    "updatedAt": 1797841606441
+  },
+  {
+   "id": "p-agent-protocols-survey-2025",
+   "type": "paper",
+   "title": "A Survey of AI Agent Protocols",
+   "summary": "A survey of the protocols LLM agents use to talk to tools, data and other agents (MCP, A2A, ANP, Agora and more), with a two-dimensional taxonomy, evaluation dimensions, a use-case comparison and future directions.",
+   "status": "queued",
+   "family": "Artificial Intelligence / AI Agents / Protocols",
+   "tags": [
+    "survey",
+    "agents",
+    "protocols",
+    "mcp",
+    "a2a",
+    "multi-agent",
+    "llm"
+   ],
+   "url": "https://arxiv.org/abs/2504.16736",
+   "notes": "Fast-moving topic: details reflect arXiv v3 (June 2025), so check current protocol status before relying on them.",
+   "links": [],
+   "media": [],
+   "f": {
+    "authors": "Yingxuan Yang, Huacan Chai, Yuanyi Song, Siyuan Qi, Muning Wen, Ning Li, Junwei Liao, Haoyi Hu, Jianghao Lin, Gaowei Chang, Weiwen Liu, Ying Wen, Yong Yu, Weinan Zhang",
+    "year": 2025,
+    "venue": "arXiv preprint",
+    "arxiv": "2504.16736",
+    "code": "https://github.com/zoe-yyx/Awesome-AIAgent-Protocol",
+    "problem": "There is no standard way for LLM agents to communicate with tools, data sources and each other, which makes collaboration and scaling hard.",
+    "approach": "**Two-dimensional taxonomy:** what the agent connects to (*context-oriented* vs *inter-agent*) × application scope (*general-purpose* vs *domain-specific*).\n\n| Category | Protocols |\n|---|---|\n| Context-oriented, general | MCP |\n| Context-oriented, domain-specific | agents.json |\n| Inter-agent, general | ANP, A2A, AITP, AComP, AConP, Agora, Coral |\n| Inter-agent, human-agent | PXP, LOKA, WAP |\n| Inter-agent, robot-agent | CrowdES, Spatial Population Protocols |\n| Inter-agent, system-agent | LMOS, Agent Protocol |\n\n**Evaluation dimensions:** efficiency, scalability, security, reliability, extensibility, operability, interoperability.",
+    "results": "- The comparison is mainly qualitative; it is not a measured benchmark.\n- A use case (planning a five-day Beijing to New York trip) contrasts **MCP** (centralized, star-shaped), **A2A** (direct agent-to-agent collaboration), **ANP** (cross-domain protocol-based requests) and **Agora** (natural language turned into protocols).\n\n**Future directions:**\n\n- Short term: evaluation and benchmarking, privacy-preserving protocols.\n- Mid term: protocol knowledge built into LLM parameters; layered protocol architectures.\n- Long term: collective-intelligence scaling laws; Agent Data Networks.",
+    "limitations": "- Static comparisons go out of date quickly in this field (noted by the authors).\n- No empirical measurements to back the protocol comparison."
+   },
+   "createdAt": 1798103018937,
+   "updatedAt": 1798103018937
   }
  ]
 }
