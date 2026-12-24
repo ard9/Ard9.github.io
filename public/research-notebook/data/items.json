@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": 1798103018937,
+ "updatedAt": 1798103346199,
  "items": [
   {
    "id": "paper-multisite-ppg-2026",
@@ -2476,7 +2476,10 @@
    ],
    "url": "https://arxiv.org/abs/2504.16736",
    "notes": "Fast-moving topic: details reflect arXiv v3 (June 2025), so check current protocol status before relying on them.",
-   "links": [],
+   "links": [
+    "p-agent-interop-survey-2025",
+    "p-multiagent-collab-survey-2025"
+   ],
    "media": [],
    "f": {
     "authors": "Yingxuan Yang, Huacan Chai, Yuanyi Song, Siyuan Qi, Muning Wen, Ning Li, Junwei Liao, Haoyi Hu, Jianghao Lin, Gaowei Chang, Weiwen Liu, Ying Wen, Yong Yu, Weinan Zhang",
@@ -2490,7 +2493,114 @@
     "limitations": "- Static comparisons go out of date quickly in this field (noted by the authors).\n- No empirical measurements to back the protocol comparison."
    },
    "createdAt": 1798103018937,
-   "updatedAt": 1798103018937
+   "updatedAt": 1798103346199
+  },
+  {
+   "id": "p-agent-interop-survey-2025",
+   "type": "paper",
+   "title": "A survey of agent interoperability protocols: MCP, ACP, A2A, and ANP",
+   "summary": "A focused comparison of four agent protocols (architecture, discovery, messaging, security) with a phased adoption roadmap.",
+   "status": "queued",
+   "family": "Artificial Intelligence / AI Agents / Protocols",
+   "tags": [
+    "survey",
+    "agents",
+    "protocols",
+    "mcp",
+    "a2a",
+    "acp",
+    "anp"
+   ],
+   "url": "https://arxiv.org/abs/2505.02279",
+   "notes": "**Reading order 1/3** (agent communication).\n\nDated May 2025: ACP has since merged into A2A, so learn A2A directly for new work. Check the current specs for endpoint paths and security details.",
+   "links": [
+    "p-agent-protocols-survey-2025",
+    "p-multiagent-collab-survey-2025",
+    "p-mast-2025"
+   ],
+   "media": [],
+   "f": {
+    "authors": "Abul Ehtesham, Aditi Singh, Gaurav Kumar Gupta, Saket Kumar",
+    "venue": "arXiv preprint",
+    "problem": "LLM agents need standard ways to connect to tools, share context and coordinate tasks; several competing protocols have appeared.",
+    "approach": "| Protocol | Architecture | Discovery | Messages |\n|---|---|---|---|\n| **MCP** | client-server | manual / static URL | JSON-RPC 2.0 |\n| **ACP** | brokered, with registry | registry, manifests | multipart, MIME-typed |\n| **A2A** | peer-like client and remote agent | Agent Cards over HTTP | tasks and artifacts over JSON-RPC 2.0 |\n| **ANP** | decentralized peer-to-peer | `.well-known` descriptions, DIDs | JSON-LD + Schema.org |",
+    "results": "**Phased adoption roadmap:**\n\n1. MCP for tool access.\n2. ACP for REST-style messaging across frameworks.\n3. A2A for enterprise multi-agent collaboration.\n4. ANP for open, decentralized agent marketplaces.\n\n**Security themes:** OAuth 2.1 / PKCE, mTLS, signed manifests and Agent Cards, DID verification; MCP carries prompt-injection risk.",
+    "limitations": "- Qualitative comparison only; no experiments or benchmarks.",
+    "arxiv": "2505.02279",
+    "year": 2025
+   },
+   "createdAt": 1798103346199,
+   "updatedAt": 1798103346199
+  },
+  {
+   "id": "p-multiagent-collab-survey-2025",
+   "type": "paper",
+   "title": "Multi-Agent Collaboration Mechanisms: A Survey of LLMs",
+   "summary": "A framework for how LLM agents work together, along five dimensions: actors, types, structures, strategies and coordination.",
+   "status": "queued",
+   "family": "Artificial Intelligence / AI Agents / Multi-Agent Systems",
+   "tags": [
+    "survey",
+    "agents",
+    "multi-agent",
+    "collaboration",
+    "llm"
+   ],
+   "url": "https://arxiv.org/abs/2501.06322",
+   "notes": "**Reading order 2/3** (how to design the collaboration).",
+   "links": [
+    "p-agent-interop-survey-2025",
+    "p-mast-2025",
+    "p-agent-protocols-survey-2025"
+   ],
+   "media": [],
+   "f": {
+    "authors": "Khanh-Tung Tran, Dung Dao, Minh-Duong Nguyen, Quoc-Viet Pham, Barry O'Sullivan, Hoang D. Nguyen",
+    "venue": "arXiv preprint",
+    "problem": "How should several LLM agents be organized so they solve a task together?",
+    "approach": "Five dimensions: **actors**, **types**, **structures**, **strategies**, **coordination protocols**.\n\n| Choice | Options and trade-off |\n|---|---|\n| Type | cooperation (errors can spread), competition (needs conflict resolution), coopetition |\n| Structure | centralized (simple, single point of failure), decentralized (robust, chatty), hierarchical (fewer bottlenecks, more latency) |\n| Strategy | rule-based (predictable, rigid), role-based (modular), model-based (handles uncertainty, costly) |\n| Coordination | static (consistent) or dynamic (adaptive, more resources) |",
+    "results": "**Open challenges:** unified governance, better shared decision-making than simple voting, cascading hallucinations, scalability, dynamic benchmarks, safety.",
+    "limitations": "- A qualitative survey (v1, January 2025); frameworks move quickly.",
+    "arxiv": "2501.06322",
+    "year": 2025
+   },
+   "createdAt": 1798103346199,
+   "updatedAt": 1798103346199
+  },
+  {
+   "id": "p-mast-2025",
+   "type": "paper",
+   "title": "Why Do Multi-Agent LLM Systems Fail?",
+   "summary": "MAST: an empirical taxonomy of 14 failure modes in multi-agent LLM systems, built from annotated execution traces across seven frameworks.",
+   "status": "queued",
+   "family": "Artificial Intelligence / AI Agents / Multi-Agent Systems",
+   "tags": [
+    "agents",
+    "multi-agent",
+    "failure-analysis",
+    "evaluation",
+    "llm"
+   ],
+   "url": "https://arxiv.org/abs/2503.13657",
+   "notes": "**Reading order 3/3** (read before building).",
+   "links": [
+    "p-agent-interop-survey-2025",
+    "p-multiagent-collab-survey-2025"
+   ],
+   "media": [],
+   "f": {
+    "authors": "Mert Cemri, Melissa Z. Pan, Shuyi Yang, Lakshya A. Agrawal, Bhavya Chopra, Rishabh Tiwari, Kurt Keutzer, Aditya Parameswaran, Dan Klein, Kannan Ramchandran, Matei Zaharia, Joseph E. Gonzalez, Ion Stoica",
+    "venue": "NeurIPS 2025 (Spotlight)",
+    "code": "https://github.com/multi-agent-systems-failure-taxonomy/MAST",
+    "problem": "Multi-agent LLM systems often gain little over single agents on popular benchmarks. Why?",
+    "approach": "Analysis of MetaGPT, ChatDev, HyperAgent, AppWorld, AG2, Magentic-One and OpenManus; 1,600+ annotated traces (MAST-Data); inter-annotator agreement kappa = 0.88; an LLM-as-a-judge annotator.",
+    "results": "**System design issues (~44%):** disobey task spec 11.8%, disobey role spec 1.5%, step repetition 15.7%, lost history 2.8%, unaware of termination 12.4%.\n\n**Inter-agent misalignment (~32%):** conversation reset 2.2%, no clarification asked 6.8%, task derailment 7.4%, information withholding 0.85%, ignored input 1.9%, reasoning-action mismatch 13.2%.\n\n**Task verification (~24%):** premature termination 6.2%, no/incomplete verification 8.2%, incorrect verification 9.1%.\n\n**Interventions on ChatDev:** clearer role specs +9.4% success; a task-objective verification step +15.6% on ProgramDev.",
+    "limitations": "- The taxonomy is not claimed to be exhaustive.\n- Fixes gave inconsistent gains and success rates stayed low.\n- Closed-source systems without traces are excluded.",
+    "arxiv": "2503.13657",
+    "year": 2025
+   },
+   "createdAt": 1798103346199,
+   "updatedAt": 1798103346199
   }
  ]
 }
