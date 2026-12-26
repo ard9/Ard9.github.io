@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-26T14:27:58.009Z",
+ "updatedAt": "2026-12-26T14:28:02.789Z",
  "items": [
   {
    "id": "paper-multisite-ppg-2026",
@@ -1557,7 +1557,7 @@
    "type": "method",
    "title": "QA-LoRA",
    "summary": "Quantization-Aware LoRA: uses group-wise quantization and group-wise LoRA so that, after merging, the fine-tuned model is still in low-bit form.",
-   "status": "queued",
+   "status": "done",
    "family": "PEFT / Reparameterized / LoRA derivatives / Quantization",
    "tags": [
     "peft",
@@ -1582,7 +1582,7 @@
     "whenToUse": "You need a low-bit model for deployment after fine-tuning."
    },
    "createdAt": 1792836743000,
-   "updatedAt": 1792836743000
+   "updatedAt": 1798295282789
   },
   {
    "id": "m-loftq",
