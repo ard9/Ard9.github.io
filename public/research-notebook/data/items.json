@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-26T14:11:09.228Z",
+ "updatedAt": "2026-12-26T14:27:55.006Z",
  "items": [
   {
    "id": "paper-multisite-ppg-2026",
@@ -1523,7 +1523,7 @@
    "type": "method",
    "title": "QLoRA",
    "summary": "Fine-tunes LoRA adapters on top of a base model quantized to 4-bit NormalFloat (NF4). Double quantization and paged optimizers cut memory further, enabling very large models on a single GPU.",
-   "status": "queued",
+   "status": "done",
    "family": "PEFT / Reparameterized / LoRA derivatives / Quantization",
    "tags": [
     "peft",
@@ -1550,7 +1550,7 @@
     "whenToUse": "Fine-tuning 7B–70B models on limited GPUs."
    },
    "createdAt": 1792836742000,
-   "updatedAt": 1792836742000
+   "updatedAt": 1798295275006
   },
   {
    "id": "m-qa-lora",
