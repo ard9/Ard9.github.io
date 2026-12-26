@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": 1798103346199,
+ "updatedAt": "2026-12-26T14:11:09.228Z",
  "items": [
   {
    "id": "paper-multisite-ppg-2026",
@@ -2500,7 +2500,7 @@
    "type": "paper",
    "title": "A survey of agent interoperability protocols: MCP, ACP, A2A, and ANP",
    "summary": "A focused comparison of four agent protocols (architecture, discovery, messaging, security) with a phased adoption roadmap.",
-   "status": "queued",
+   "status": "done",
    "family": "Artificial Intelligence / AI Agents / Protocols",
    "tags": [
     "survey",
@@ -2530,7 +2530,7 @@
     "year": 2025
    },
    "createdAt": 1798103346199,
-   "updatedAt": 1798103346199
+   "updatedAt": 1798294269227
   },
   {
    "id": "p-multiagent-collab-survey-2025",
