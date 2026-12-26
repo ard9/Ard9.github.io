@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-26T14:28:02.789Z",
+ "updatedAt": "2026-12-26T14:28:09.559Z",
  "items": [
   {
    "id": "paper-multisite-ppg-2026",
@@ -1654,7 +1654,7 @@
    "type": "method",
    "title": "Laplace-LoRA",
    "summary": "Applies a Laplace approximation to the posterior over LoRA parameters, giving better-calibrated predictions from fine-tuned LLMs.",
-   "status": "queued",
+   "status": "done",
    "family": "PEFT / Reparameterized / LoRA derivatives / Improvements",
    "tags": [
     "peft",
@@ -1679,7 +1679,7 @@
     "whenToUse": "When calibrated confidence matters (medical, risk-sensitive tasks)."
    },
    "createdAt": 1792836746000,
-   "updatedAt": 1792836746000
+   "updatedAt": 1798295289559
   },
   {
    "id": "m-lora-fa",
