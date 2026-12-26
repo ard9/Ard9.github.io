@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-26T14:28:09.559Z",
+ "updatedAt": "2026-12-26T14:28:12.489Z",
  "items": [
   {
    "id": "paper-multisite-ppg-2026",
@@ -1686,7 +1686,7 @@
    "type": "method",
    "title": "LoRA-FA",
    "summary": "Freezes LoRA's down-projection A after random initialization and trains only the up-projection B. This removes the need to store full input activations, reducing activation memory.",
-   "status": "queued",
+   "status": "done",
    "family": "PEFT / Reparameterized / LoRA derivatives / Improvements",
    "tags": [
     "peft",
@@ -1711,7 +1711,7 @@
     "whenToUse": "Activation memory is the bottleneck (long sequences, large batches)."
    },
    "createdAt": 1792836747000,
-   "updatedAt": 1792836747000
+   "updatedAt": 1798295292489
   },
   {
    "id": "m-lorahub",
