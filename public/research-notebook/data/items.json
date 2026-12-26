@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-26T14:27:55.006Z",
+ "updatedAt": "2026-12-26T14:27:58.009Z",
  "items": [
   {
    "id": "paper-multisite-ppg-2026",
@@ -1460,7 +1460,7 @@
    "type": "method",
    "title": "Delta-LoRA",
    "summary": "Also updates the pretrained weights, using the difference between consecutive LoRA products as the update. This adds learning capacity without storing extra optimizer state for W.",
-   "status": "queued",
+   "status": "done",
    "family": "PEFT / Reparameterized / LoRA derivatives / LoRA-guided weight update",
    "tags": [
     "peft",
@@ -1484,7 +1484,7 @@
     "whenToUse": "When LoRA underfits and you can store a modified base model."
    },
    "createdAt": 1792836740000,
-   "updatedAt": 1792836740000
+   "updatedAt": 1798295278009
   },
   {
    "id": "m-loraprune",
