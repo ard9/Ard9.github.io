@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-26T14:28:12.489Z",
+ "updatedAt": "2026-12-27T12:11:51.128Z",
  "items": [
   {
    "id": "paper-multisite-ppg-2026",
@@ -2418,10 +2418,10 @@
     "results": "Seed-TTS-eval (WER/CER lower is better, SIM higher is better):\n\n| Model | EN WER | EN SIM | ZH CER | ZH SIM | Hard CER |\n|---|---|---|---|---|---|\n| **VoxCPM (0.5B)** | **1.85** | **72.9** | **0.93** | 77.2 | 8.87 |\n| IndexTTS 2 (1.5B) | 2.23 | 70.6 | 1.03 | 76.5 | 7.12 |\n| CosyVoice2 (0.5B) | 3.09 | 65.9 | 1.38 | 75.7 | 6.83 |\n| CosyVoice3 (0.5B) | 2.02 | 71.8 | 1.16 | **78.0** | **6.08** |\n\n- CV3-eval: ZH CER 3.40, EN WER 4.04; CV3-Hard-EN WER 7.89 (CosyVoice3: 9.04).\n- RTF 0.17 on one RTX 4090.\n- Not best everywhere: CosyVoice3 wins on ZH similarity and the hard Chinese set.",
     "limitations": "- Chinese and English only.\n- Limited fine-grained control of prosody and emotion.\n- AudioVAE works at 16 kHz, below high-fidelity rates.\n\nModel: https://huggingface.co/openbmb/VoxCPM-0.5B"
    },
-   "status": "queued",
+   "status": "done",
    "media": [],
    "createdAt": 1797841606440,
-   "updatedAt": 1797841606440
+   "updatedAt": 1798373511128
   },
   {
    "id": "p-voxcpm2-2026",
