@@ -1,0 +1,273 @@
+---
+// "Listen to this article" button. Uses the browser's built-in Web Speech API (free, no server, no key).
+// Usage: <ReadAloud /> on a page that has an <article class="prose"> and an <h1>.
+// Everything from the heading named by `stopAt` (default "Sources") onward is not read.
+import Icon from './Icon.astro';
+interface Props { stopAt?: string }
+const { stopAt = 'Sources' } = Astro.props;
+---
+<div class="listen" data-listen data-stop-at={stopAt} data-pagefind-ignore hidden>
+  <button type="button" class="btn primary" data-listen-main aria-pressed="false">
+    <span data-icon-play><Icon name="play" /></span>
+    <svg data-icon-pause hidden viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/></svg>
+    <span data-listen-label>Listen to this article</span>
+  </button>
+  <button type="button" class="btn" data-listen-stop hidden>Stop</button>
+  <span class="progress" data-listen-progress aria-hidden="true"></span>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-listen]');
+  const supported = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+
+  if (root && supported) {
+    root.hidden = false;
+    const synth = window.speechSynthesis;
+    const mainBtn = root.querySelector<HTMLButtonElement>('[data-listen-main]')!;
+    const stopBtn = root.querySelector<HTMLButtonElement>('[data-listen-stop]')!;
+    const label = root.querySelector<HTMLElement>('[data-listen-label]')!;
+    const iconPlay = root.querySelector<HTMLElement>('[data-icon-play]')!;
+    const iconPause = root.querySelector<SVGElement>('[data-icon-pause]')!;
+    const progress = root.querySelector<HTMLElement>('[data-listen-progress]')!;
+    const stopAt = (root.dataset.stopAt ?? 'Sources').trim().toLowerCase();
+
+    const MAX_CHUNK = 200; // Some engines cut off long utterances, so we read short pieces one by one.
+    const ABBREVIATIONS = /(?:^|\s)(?:e\.g|i\.e|vs|etc|approx|fig|no|dr|mr|mrs|ms|st)$/i;
+
+    // ---------- 1. Collect the text that should be read ----------
+    function clean(el: Element): string {
+      const copy = el.cloneNode(true) as Element;
+      copy.querySelectorAll('script, style, svg, audio, video, iframe, img, figure').forEach((n) => n.remove());
+      copy.querySelectorAll('.katex, .katex-display').forEach((n) => n.replaceWith(' formula '));
+      return (copy.textContent ?? '')
+        .replace(/\s+/g, ' ')
+        .replace(/\s&\s/g, ' and ')
+        .replace(/→/g, ' to ')
+        .replace(/[`*_]{1,3}/g, '')
+        .trim();
+    }
+
+    function endSentence(text: string): string {
+      return /[.!?…:;]["')\]]?$/.test(text) ? text : `${text}.`;
+    }
+
+    // Reads a table row by row: "Row label. Column name: value. Column name: value."
+    function tableToSentences(table: Element): string[] {
+      const rows = Array.from(table.querySelectorAll('tr'));
+      if (!rows.length) return [];
+      const head = Array.from(rows[0].children).map((c) => clean(c));
+      const out: string[] = [];
+      for (const row of rows.slice(1)) {
+        const cells = Array.from(row.children).map((c) => clean(c));
+        const parts = cells.map((value, i) => {
+          if (!value) return '';
+          if (i === 0) return endSentence(value);
+          return head[i] ? endSentence(`${head[i]}: ${value}`) : endSentence(value);
+        });
+        const line = parts.filter(Boolean).join(' ');
+        if (line) out.push(line);
+      }
+      return out;
+    }
+
+    function collect(article: Element): string[] {
+      const blocks: string[] = [];
+      let stopped = false;
+
+      // Reads each list item, then any nested list inside it.
+      const readList = (list: Element) => {
+        for (const li of Array.from(list.children)) {
+          const own = li.cloneNode(true) as Element;
+          own.querySelectorAll('ul, ol').forEach((n) => n.remove());
+          const text = clean(own);
+          if (text) blocks.push(endSentence(text));
+          for (const nested of Array.from(li.children)) {
+            if (nested.tagName === 'UL' || nested.tagName === 'OL') readList(nested);
+          }
+        }
+      };
+
+      const walk = (parent: Element) => {
+        for (const el of Array.from(parent.children)) {
+          if (stopped) return;
+          const tag = el.tagName;
+          if (/^H[2-4]$/.test(tag)) {
+            const text = clean(el);
+            if (tag === 'H2' && text.toLowerCase() === stopAt) { stopped = true; return; }
+            if (text) blocks.push(endSentence(text));
+          } else if (tag === 'PRE') {
+            blocks.push('Code example skipped.');
+          } else if (tag === 'TABLE') {
+            blocks.push(...tableToSentences(el));
+          } else if (tag === 'UL' || tag === 'OL') {
+            readList(el);
+          } else if (el.matches('nav, .tags, .clip, figure, script, style, audio, video, img, [aria-hidden="true"]')) {
+            continue;
+          } else if (tag === 'DIV' || tag === 'SECTION' || tag === 'BLOCKQUOTE') {
+            walk(el);
+          } else {
+            const text = clean(el);
+            if (text) blocks.push(endSentence(text));
+          }
+        }
+      };
+      walk(article);
+      return blocks;
+    }
+
+    // ---------- 2. Split into short, speakable chunks ----------
+    function splitSentences(text: string): string[] {
+      const out: string[] = [];
+      let start = 0;
+      for (let i = 0; i < text.length; i++) {
+        if (!/[.!?…]/.test(text[i])) continue;
+        let end = i + 1;
+        while (end < text.length && /["')\]]/.test(text[end])) end++;
+        const atBreak = end >= text.length || /\s/.test(text[end]);
+        if (!atBreak) continue;
+        if (text[i] === '.' && ABBREVIATIONS.test(text.slice(start, i))) continue;
+        out.push(text.slice(start, end).trim());
+        start = end;
+        i = end - 1;
+      }
+      const rest = text.slice(start).trim();
+      if (rest) out.push(rest);
+      return out;
+    }
+
+    function splitLong(sentence: string): string[] {
+      if (sentence.length <= MAX_CHUNK) return [sentence];
+      const out: string[] = [];
+      let rest = sentence;
+      while (rest.length > MAX_CHUNK) {
+        const window = rest.slice(0, MAX_CHUNK);
+        let cut = Math.max(window.lastIndexOf(', '), window.lastIndexOf('; '), window.lastIndexOf(': '));
+        if (cut < MAX_CHUNK * 0.4) cut = window.lastIndexOf(' ');
+        if (cut <= 0) cut = MAX_CHUNK;
+        out.push(rest.slice(0, cut + 1).trim());
+        rest = rest.slice(cut + 1).trim();
+      }
+      if (rest) out.push(rest);
+      return out;
+    }
+
+    function buildChunks(): string[] {
+      const article = document.querySelector('article.prose');
+      if (!article) return [];
+      const title = document.querySelector('h1')?.textContent?.trim();
+      const blocks = [...(title ? [endSentence(title)] : []), ...collect(article)];
+      const chunks: string[] = [];
+      for (const block of blocks) {
+        let current = '';
+        for (const sentence of splitSentences(block).flatMap(splitLong)) {
+          if (current && current.length + sentence.length + 1 > MAX_CHUNK) { chunks.push(current); current = ''; }
+          current = current ? `${current} ${sentence}` : sentence;
+        }
+        if (current) chunks.push(current);
+      }
+      return chunks;
+    }
+
+    // ---------- 3. Pick a good voice ----------
+    const pageLang = document.documentElement.lang || 'en-US';
+
+    function pickVoice(): SpeechSynthesisVoice | null {
+      const base = pageLang.slice(0, 2).toLowerCase();
+      const voices = synth.getVoices().filter((v) => v.lang.toLowerCase().startsWith(base));
+      if (!voices.length) return null;
+      const score = (v: SpeechSynthesisVoice) =>
+        (/^en[-_](us|gb)$/i.test(v.lang) ? 3 : 0) +
+        (/natural|neural|premium|enhanced|online/i.test(v.name) ? 2 : 0) +
+        (/google/i.test(v.name) ? 2 : 0) +
+        (v.localService ? 0 : 1);
+      return voices.slice().sort((a, b) => score(b) - score(a))[0];
+    }
+
+    // ---------- 4. Playback ----------
+    type State = 'idle' | 'playing' | 'paused';
+    let state: State = 'idle';
+    let chunks: string[] = [];
+    let index = 0;
+    let token = 0; // Invalidates callbacks from utterances we cancelled.
+    let current: SpeechSynthesisUtterance | null = null; // Keep a reference so it is not garbage collected mid-speech.
+
+    function render() {
+      const playing = state === 'playing';
+      mainBtn.setAttribute('aria-pressed', String(playing));
+      label.textContent = state === 'playing' ? 'Pause' : state === 'paused' ? 'Resume' : 'Listen to this article';
+      iconPlay.toggleAttribute('hidden', playing);
+      iconPause.toggleAttribute('hidden', !playing); // SVG elements have no `hidden` property, so use the attribute.
+      stopBtn.hidden = state === 'idle';
+      progress.textContent = state === 'idle' || !chunks.length ? '' : `${Math.min(100, Math.round((index / chunks.length) * 100))}%`;
+    }
+
+    function speakCurrent() {
+      if (index >= chunks.length) { state = 'idle'; index = 0; render(); return; }
+      const myToken = ++token;
+      const u = new SpeechSynthesisUtterance(chunks[index]);
+      const voice = pickVoice();
+      if (voice) { u.voice = voice; u.lang = voice.lang; } else { u.lang = pageLang; }
+      u.onend = () => {
+        if (myToken !== token) return;
+        index++;
+        render();
+        speakCurrent();
+      };
+      u.onerror = (e) => {
+        if (myToken !== token || e.error === 'interrupted' || e.error === 'canceled') return;
+        state = 'paused'; // Let the reader retry the same piece with the button.
+        render();
+      };
+      current = u;
+      synth.speak(u);
+    }
+
+    function start() {
+      chunks = buildChunks();
+      if (!chunks.length) return;
+      index = 0;
+      state = 'playing';
+      render();
+      synth.cancel();
+      speakCurrent();
+    }
+
+    function pause() {
+      token++; // Ignore the callback of the piece we are about to cancel.
+      synth.cancel();
+      state = 'paused';
+      render();
+    }
+
+    function resume() {
+      state = 'playing';
+      render();
+      speakCurrent();
+    }
+
+    function stop() {
+      token++;
+      synth.cancel();
+      state = 'idle';
+      index = 0;
+      render();
+    }
+
+    mainBtn.addEventListener('click', () => {
+      if (state === 'idle') start();
+      else if (state === 'playing') pause();
+      else resume();
+    });
+    stopBtn.addEventListener('click', stop);
+    window.addEventListener('pagehide', () => { token++; synth.cancel(); });
+    render();
+  }
+</script>
+
+<style>
+  .listen { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 2rem; }
+  .listen[hidden] { display: none; }
+  .listen [hidden] { display: none; }
+  .btn span { display: inline-flex; }
+  .progress { font-size: 0.85rem; color: var(--muted); min-width: 2.5rem; }
+</style>

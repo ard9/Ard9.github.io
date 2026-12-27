@@ -6,6 +6,7 @@ import Toc from '../../components/Toc.astro';
 import Icon from '../../components/Icon.astro';
 import FileList from '../../components/FileList.astro';
 import AreaTags from '../../components/AreaTags.astro';
+import ReadAloud from '../../components/ReadAloud.astro';
 import { config } from '../../lib/config';
 import { getWriting, formatDate, readingTime, colabUrl, githubUrl, seriesOf, TYPE_LABEL } from '../../lib/utils';
 
@@ -34,6 +35,7 @@ const parts = await seriesOf(entry);
       <div><dt>Reading time</dt><dd>{readingTime(entry.body)} min</dd></div>
       {level && <div><dt>Level</dt><dd>{level}</dd></div>}
     </dl>
+    <ReadAloud />
     {notebook && (
       <div class="btn-row nb">
         {colab && <a class="btn primary" href={colab} target="_blank" rel="noopener"><Icon name="play" />Open in Colab</a>}
