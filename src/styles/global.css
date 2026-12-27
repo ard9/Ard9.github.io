@@ -87,7 +87,7 @@ a.area:hover { color: var(--c); }
 .empty { color: var(--muted); padding: 1.5rem 0; margin: 0; }
 
 /* ── Long-form prose ── */
-.prose { font-size: 1.1rem; line-height: 1.75; color: var(--fg-soft); max-width: var(--measure); }
+.prose { font-size: 1.1rem; line-height: 1.75; color: var(--fg-soft); max-width: var(--measure); min-width: 0; }
 .prose > * + * { margin-top: 1.15em; }
 .prose > :first-child { margin-top: 0; }
 .prose p, .prose ul, .prose ol { margin-bottom: 0; }
