@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import FileList from '../../components/FileList.astro';
 import AreaTags from '../../components/AreaTags.astro';
 import Icon from '../../components/Icon.astro';
+import ReadAloud from '../../components/ReadAloud.astro';
 import { config } from '../../lib/config';
 import { getProjects, formatDate } from '../../lib/utils';
 
@@ -22,6 +23,7 @@ const { title, description, date, tags, cover, links, files, status, areas, high
     <h1>{title}</h1>
     <p>{description}</p>
     <p class="meta"><time datetime={date.toISOString()}>{formatDate(date, 'short')}</time>{status && <span>{status}</span>}</p>
+    <ReadAloud />
   </header>
 
   {highlights.length > 0 && (
